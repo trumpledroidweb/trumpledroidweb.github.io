@@ -1,0 +1,102 @@
+{
+  "steps": [
+    {
+      "step": 1,
+      "title": "Project Architecture Setup",
+      "description": "Establish core project configuration, metadata, and modern application layout framework.",
+      "files": ["app-meta.json", "index.html"],
+      "status": "pending"
+    },
+    {
+      "step": 2,
+      "title": "Define Offline Schema & Logic",
+      "description": "Configure offline data structures, calculation formulas, and state contracts.",
+      "files": ["api_schema.json"],
+      "status": "pending"
+    },
+    {
+      "step": 3,
+      "title": "Develop Navigation and Shell UI",
+      "description": "Build high-density responsive sidebar, top navigation, quick actions, and search bar.",
+      "files": ["index.html", "style.css"],
+      "status": "pending"
+    },
+    {
+      "step": 4,
+      "title": "Implement Offline Storage Engine",
+      "description": "Create persistent localStorage repository with default seed data for products, customers, and sales.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 5,
+      "title": "Build Dashboard Metrics Engine",
+      "description": "Compute and display real-time daily sales, total receivables, stock alerts, and revenue trends.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 6,
+      "title": "Develop Inventory & Product Management",
+      "description": "Implement SKU-based product listing, stock adjustments, pricing controls, categories, and low-stock filters.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 7,
+      "title": "Build Customer CRM & Khata Ledger",
+      "description": "Create customer directory with contact info, total spend, credit balance tracker, and ledger logs.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 8,
+      "title": "Implement Point of Sale (POS) Terminal",
+      "description": "Construct interactive POS grid with quick category pills, search-to-cart, quantity toggles, and live cart.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 9,
+      "title": "Client-Side Cart & Tax Calculations",
+      "description": "Implement precise tax rates, discount amounts, subtotal, and split-payment handling in local JavaScript.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 10,
+      "title": "Thermal Receipt & Invoice Generator",
+      "description": "Design print-ready thermal format receipts, tax invoices, and instant modal preview.",
+      "files": ["index.html", "style.css", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 11,
+      "title": "Sales History & Receipt Management",
+      "description": "Build searchable, filterable sales log with payment status chips, re-print action, and refunds.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 12,
+      "title": "Financial Reports & Business Analytics",
+      "description": "Calculate inventory valuation, gross margins, payment mode breakdowns, and top-performing products.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 13,
+      "title": "Offline Data Backup & Import/Export",
+      "description": "Add one-click JSON database export, file import restore, and factory reset tools.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 14,
+      "title": "Building shopflow",
+      "description": "Finalize styles, interactive tooltips, keyboard shortcuts, and deploy the complete offline web application.",
+      "files": ["index.html", "style.css", "script.js"],
+      "status": "pending"
+    }
+  ]
+}
