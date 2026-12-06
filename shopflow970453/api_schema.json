@@ -1,0 +1,27 @@
+{
+  "backend": false,
+  "roles": {},
+  "collections": {},
+  "logic": {
+    "item_subtotal": {
+      "type": "calculation",
+      "inputs": ["quantity", "unit_price"],
+      "formula": "quantity * unit_price"
+    },
+    "invoice_grand_total": {
+      "type": "calculation",
+      "inputs": ["subtotal", "tax_amount", "discount_amount"],
+      "formula": "subtotal + tax_amount - discount_amount"
+    },
+    "customer_due_balance": {
+      "type": "calculation",
+      "inputs": ["credit_sales_total", "received_payments_total"],
+      "formula": "credit_sales_total - received_payments_total"
+    },
+    "profit_margin": {
+      "type": "calculation",
+      "inputs": ["selling_price", "cost_price"],
+      "formula": "((selling_price - cost_price) / selling_price) * 100"
+    }
+  }
+}
