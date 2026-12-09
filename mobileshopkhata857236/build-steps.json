@@ -1,0 +1,81 @@
+{
+  "steps": [
+    {
+      "step": 1,
+      "title": "Project Setup and Meta Configuration",
+      "description": "Initialize app metadata, Tailwind CDN configuration, and state storage structure for mobile shop ledger.",
+      "files": ["app-meta.json", "index.html"],
+      "status": "pending"
+    },
+    {
+      "step": 2,
+      "title": "API Schema Specification",
+      "description": "Define dynamic collections for transactions, customer credit khata, and mobile repair tracking with offline logic.",
+      "files": ["api_schema.json"],
+      "status": "pending"
+    },
+    {
+      "step": 3,
+      "title": "Authentication & Password Reset Workflow",
+      "description": "Build modern modal for Email/Password Sign Up, Login, and Gmail OTP Password Reset using exact backend specifications.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 4,
+      "title": "App Navigation and Responsive Layout",
+      "description": "Design dashboard header with shop summary badges, quick action triggers, and tabbed view switching.",
+      "files": ["index.html", "style.css"],
+      "status": "pending"
+    },
+    {
+      "step": 5,
+      "title": "Shop Overview & Financial Metrics",
+      "description": "Implement local calculation engine for Today's Sales, Cash in Hand, Total Udhar, and Repair Income.",
+      "files": ["script.js", "index.html"],
+      "status": "pending"
+    },
+    {
+      "step": 6,
+      "title": "Daily Sales & Expense Khata Module",
+      "description": "Create transaction manager for mobile phone sales, accessories, recharges, and shop expenses with UPI/Cash modes.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 7,
+      "title": "Mobile Repair Job Sheet Tracking",
+      "description": "Implement mobile repair entry with device model, issue, advance, balance calculation, and delivery status.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 8,
+      "title": "Customer Udhar / Credit Register",
+      "description": "Develop customer ledger recording credit history, payments received, and WhatsApp payment reminder sharing.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 9,
+      "title": "Receipt Generator & Thermal Print Layout",
+      "description": "Add printable receipt popup for phone sales, accessory purchases, and mobile repair tokens.",
+      "files": ["index.html", "style.css", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 10,
+      "title": "Generic Backend API Integration",
+      "description": "Connect frontend actions to generic TrumpleDroid /data endpoints with offline-resilient local sync fallback.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 11,
+      "title": "Building mobileshopkhata",
+      "description": "Finalize styles, verify deterministic client-side calculations, bind hotkeys, and deploy full web application.",
+      "files": ["index.html", "style.css", "script.js"],
+      "status": "pending"
+    }
+  ]
+}
