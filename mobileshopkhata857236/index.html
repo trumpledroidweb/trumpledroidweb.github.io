@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="hi" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Dukan Hisab Kitab - Smart Digital Khata</title>
+  <!-- Tailwind CSS v4 Browser CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-full flex flex-col font-sans antialiased selection:bg-amber-500 selection:text-slate-950 pb-16 md:pb-0">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20 text-slate-950 font-black text-xl">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+            <span>मोबाइल दुकान खाता</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">Pro</span>
+          </h1>
+          <p class="text-xs text-slate-400">दुकान का पूरा हिसाब-किताब, रिपेयरिंग व उधार रजिस्टर</p>
+        </div>
+      </div>
+
+      <!-- User & Quick Action Controls -->
+      <div class="flex items-center space-x-2 sm:space-x-4">
+        <!-- Auth status badge & button -->
+        <div id="authStatusArea" class="flex items-center gap-2">
+          <button id="authBtn" class="text-xs px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 transition flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-user-circle text-amber-400"></i>
+            <span id="authBtnText">Login / Sync</span>
+          </button>
+        </div>
+
+        <!-- Quick entry button -->
+        <button id="openNewEntryModalBtn" class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs sm:text-sm font-bold px-3 sm:px-4 py-2 rounded-lg shadow-md shadow-amber-500/20 flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-plus"></i>
+          <span>नई एंट्री</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Banner / Toast Container -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- KPI Summary Row -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <!-- Today's Total Sales -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 relative overflow-hidden group hover:border-slate-700 transition">
+        <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-emerald-500/10 rounded-full blur-xl group-hover:scale-150 transition"></div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-slate-400">आज की कुल बिक्री</span>
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+        </div>
+        <div class="text-2xl font-black text-emerald-400" id="statTodaySales">₹0</div>
+        <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+          <i class="fa-solid fa-arrow-trend-up text-emerald-400"></i>
+          <span id="statTodaySalesCount">0 ट्रांजैक्शन</span>
+        </div>
+      </div>
+
+      <!-- Cash in Hand -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 relative overflow-hidden group hover:border-slate-700 transition">
+        <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-blue-500/10 rounded-full blur-xl group-hover:scale-150 transition"></div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-slate-400">गल्ला (Cash In Hand)</span>
+          <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-cash-register"></i>
+          </div>
+        </div>
+        <div class="text-2xl font-black text-blue-400" id="statCashInHand">₹0</div>
+        <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+          <span>UPI / Cash मिला कर</span>
+        </div>
+      </div>
+
+      <!-- Pending Repairs -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 relative overflow-hidden group hover:border-slate-700 transition">
+        <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-amber-500/10 rounded-full blur-xl group-hover:scale-150 transition"></div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-slate-400">रिपेयरिंग बाकी (Pending)</span>
+          <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+          </div>
+        </div>
+        <div class="text-2xl font-black text-amber-400" id="statPendingRepairs">0</div>
+        <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+          <span id="statRepairExpectedAmount">अनुमानित: ₹0</span>
+        </div>
+      </div>
+
+      <!-- Market Udhar (Total Outstanding Credit) -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 relative overflow-hidden group hover:border-slate-700 transition">
+        <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-rose-500/10 rounded-full blur-xl group-hover:scale-150 transition"></div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-slate-400">मार्केट उधार (Market Udhar)</span>
+          <div class="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+          </div>
+        </div>
+        <div class="text-2xl font-black text-rose-400" id="statTotalUdhar">₹0</div>
+        <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+          <span id="statUdharCustomersCount">0 ग्राहकों से लेना है</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+      <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs sm:text-sm font-semibold">
+        <button id="tabTransactionsBtn" class="tab-btn active px-4 py-2 rounded-lg transition">
+          <i class="fa-solid fa-book-open mr-1.5"></i>दुकान बिक्री व खर्च
+        </button>
+        <button id="tabRepairsBtn" class="tab-btn px-4 py-2 rounded-lg transition text-slate-400 hover:text-white">
+          <i class="fa-solid fa-screwdriver-wrench mr-1.5"></i>मोबाइल रिपेयरिंग
+        </button>
+        <button id="tabUdharBtn" class="tab-btn px-4 py-2 rounded-lg transition text-slate-400 hover:text-white">
+          <i class="fa-solid fa-users-line mr-1.5"></i>ग्राहक उधार खाता
+        </button>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <div class="relative flex-1 sm:w-64">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-500 text-xs"></i>
+          <input type="text" id="globalSearchInput" placeholder="नाम, मोबाइल, मॉडल सर्च करें..." class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500">
+        </div>
+        <button id="refreshDataBtn" title="ताज़ा करें (Sync)" class="p-2 rounded-xl border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-300">
+          <i class="fa-solid fa-rotate"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: TRANSACTIONS & CASHBOOK -->
+    <section id="tabTransactions" class="tab-content space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/60 p-3 rounded-2xl border border-slate-800/80">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-slate-400 font-medium">फ़िल्टर:</span>
+          <select id="txnFilterType" class="bg-slate-800 border border-slate-700 text-white rounded-lg px-2.5 py-1 text-xs">
+            <option value="all">सभी प्रकार (All)</option>
+            <option value="sale">बिक्री (Sales)</option>
+            <option value="expense">खर्च (Expense)</option>
+            <option value="repair">रिपेयरिंग कमाई</option>
+          </select>
+          <select id="txnFilterMode" class="bg-slate-800 border border-slate-700 text-white rounded-lg px-2.5 py-1 text-xs">
+            <option value="all">सभी पेमेंट मोड</option>
+            <option value="cash">नकद (Cash)</option>
+            <option value="upi">ऑनलाइन / UPI</option>
+            <option value="credit">उधार (Credit)</option>
+          </select>
+        </div>
+        <div class="text-xs text-slate-400 flex items-center gap-2">
+          <span>कुल रिकॉर्ड: <b id="txnCountBadge" class="text-white">0</b></span>
+        </div>
+      </div>
+
+      <!-- Transaction List -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-950/70 text-slate-400 text-xs uppercase tracking-wider border-b border-slate-800">
+              <tr>
+                <th class="p-3.5">तारीख / समय</th>
+                <th class="p-3.5">कैटेगरी / आइटम</th>
+                <th class="p-3.5">विवरण व ग्राहक</th>
+                <th class="p-3.5">पेमेंट मोड</th>
+                <th class="p-3.5 text-right">रकम (Amount)</th>
+                <th class="p-3.5 text-center">एक्शन</th>
+              </tr>
+            </thead>
+            <tbody id="transactionTableBody" class="divide-y divide-slate-800/60 font-medium">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+        <div id="txnsEmptyState" class="hidden p-8 text-center">
+          <i class="fa-solid fa-receipt text-3xl text-slate-600 mb-2"></i>
+          <p class="text-slate-400 text-sm">अभी कोई बिक्री या खर्च की एंट्री नहीं है।</p>
+          <button onclick="document.getElementById('openNewEntryModalBtn').click()" class="mt-3 text-xs bg-slate-800 text-amber-400 px-3 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-700">
+            + पहली एंट्री करें
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MOBILE REPAIRS SHEET -->
+    <section id="tabRepairs" class="tab-content hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/60 p-3 rounded-2xl border border-slate-800/80">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-slate-400 font-medium">स्टेटस:</span>
+          <select id="repairFilterStatus" class="bg-slate-800 border border-slate-700 text-white rounded-lg px-2.5 py-1 text-xs">
+            <option value="all">सभी रिपेयरिंग (All)</option>
+            <option value="Pending">बाकी (Pending)</option>
+            <option value="In-Progress">काम चालू (In Progress)</option>
+            <option value="Ready">तैयार है (Ready)</option>
+            <option value="Delivered">डिलीवर हो गया (Delivered)</option>
+          </select>
+        </div>
+        <button id="openNewRepairBtn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+          <i class="fa-solid fa-wrench"></i>
+          <span>नया फोन रिपेयरिंग में लें</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="repairsGrid">
+        <!-- Rendered via JS -->
+      </div>
+      <div id="repairsEmptyState" class="hidden p-8 text-center bg-slate-900 border border-slate-800 rounded-2xl">
+        <i class="fa-solid fa-mobile-screen text-3xl text-slate-600 mb-2"></i>
+        <p class="text-slate-400 text-sm">कोई रिपेयरिंग ऑर्डर नहीं मिला।</p>
+      </div>
+    </section>
+
+    <!-- TAB 3: CUSTOMER UDHAR KHATA -->
+    <section id="tabUdhar" class="tab-content hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/60 p-3 rounded-2xl border border-slate-800/80">
+        <p class="text-xs text-slate-400">ग्राहकों को दिया गया उधार और जमा की पूरी लिस्ट</p>
+        <button id="openNewCustomerUdharBtn" class="bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>नया उधार / ग्राहक जोड़ें</span>
+        </button>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-950/70 text-slate-400 text-xs uppercase tracking-wider border-b border-slate-800">
+              <tr>
+                <th class="p-3.5">ग्राहक का नाम</th>
+                <th class="p-3.5">मोबाइल नंबर</th>
+                <th class="p-3.5 text-right">कुल उधार</th>
+                <th class="p-3.5 text-right">कुल जमा (Paid)</th>
+                <th class="p-3.5 text-right">बाकी बैलेंस (Balance)</th>
+                <th class="p-3.5 text-center">एक्शन / WhatsApp</th>
+              </tr>
+            </thead>
+            <tbody id="customersTableBody" class="divide-y divide-slate-800/60 font-medium">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+        <div id="udharEmptyState" class="hidden p-8 text-center">
+          <i class="fa-solid fa-hand-holding-dollar text-3xl text-slate-600 mb-2"></i>
+          <p class="text-slate-400 text-sm">मार्केट में अभी किसी का उधार दर्ज नहीं है।</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: ADD / EDIT TRANSACTION -->
+  <div id="txnModal" class="modal fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <span class="p-2 rounded-lg bg-amber-500/10 text-amber-400"><i class="fa-solid fa-cash-register"></i></span>
+          <span id="txnModalTitle">नई दुकान एंट्री (बिक्री / खर्च)</span>
+        </h3>
+        <button type="button" class="closeModalBtn text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="txnForm" class="space-y-4">
+        <input type="hidden" id="txnId">
+
+        <!-- Type Selector: Sale vs Expense -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">एंट्री का प्रकार (Type)</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center justify-center p-2.5 rounded-xl border border-slate-800 bg-slate-950/60 cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-500/10 has-[:checked]:text-emerald-400">
+              <input type="radio" name="txnType" value="sale" checked class="hidden">
+              <i class="fa-solid fa-arrow-down-left mr-2"></i>दुकान बिक्री (Income)
+            </label>
+            <label class="flex items-center justify-center p-2.5 rounded-xl border border-slate-800 bg-slate-950/60 cursor-pointer has-[:checked]:border-rose-500 has-[:checked]:bg-rose-500/10 has-[:checked]:text-rose-400">
+              <input type="radio" name="txnType" value="expense" class="hidden">
+              <i class="fa-solid fa-arrow-up-right mr-2"></i>दुकान खर्च (Expense)
+            </label>
+          </div>
+        </div>
+
+        <!-- Category -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">कैटेगरी</label>
+            <select id="txnCategory" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+              <option value="Mobile Sale">स्मार्टफोन / कीपैड बिक्री</option>
+              <option value="Accessories">कवर / टेम्पर्ड / चार्जर / केबल</option>
+              <option value="Recharge">मोबाइल रिचार्ज / सिम कार्ड</option>
+              <option value="Repairing">रिपेयरिंग चार्ज</option>
+              <option value="Second Hand">पुराना मोबाइल (2nd Hand)</option>
+              <option value="Spare Parts">स्पेयर पार्ट्स खरीद (दुकान खर्च)</option>
+              <option value="Shop Expense">दुकान किराया / बिजली / चाय</option>
+              <option value="Other">अन्य (Other)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">पेमेंट का तरीका (Mode)</label>
+            <select id="txnPaymentMode" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+              <option value="cash">नकद (Cash)</option>
+              <option value="upi">PhonePe / Google Pay / UPI</option>
+              <option value="credit">उधार (Khata / Credit)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Amount and Customer Name -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">रकम (Amount ₹) *</label>
+            <input type="number" step="any" id="txnAmount" required placeholder="जैसे 1500" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm font-bold text-amber-400 focus:outline-none focus:border-amber-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">ग्राहक / सप्लायर का नाम</label>
+            <input type="text" id="txnCustomerName" placeholder="जैसे राहुल शर्मा" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+          </div>
+        </div>
+
+        <!-- Item description / notes -->
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">सामान का विवरण / मॉडल / नोट</label>
+          <input type="text" id="txnDescription" placeholder="जैसे Redmi Note 12, Realme C55 या Boat Earphones" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+        </div>
+
+        <div class="pt-3 border-t border-slate-800 flex justify-end gap-2">
+          <button type="button" class="closeModalBtn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">रद्द करें</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-md">एंट्री सेव करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT REPAIR JOB -->
+  <div id="repairModal" class="modal fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <span class="p-2 rounded-lg bg-amber-500/10 text-amber-400"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+          <span id="repairModalTitle">नया मोबाइल रिपेयरिंग जॉब कार्ड</span>
+        </h3>
+        <button type="button" class="closeModalBtn text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="repairForm" class="space-y-4">
+        <input type="hidden" id="repairId">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">ग्राहक का नाम *</label>
+            <input type="text" id="repairCustomerName" required placeholder="ग्राहक का नाम" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" id="repairPhone" required placeholder="98XXXXXXXX" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">फोन कंपनी व मॉडल *</label>
+            <input type="text" id="repairModel" required placeholder="जैसे Vivo Y21, Samsung M31" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">रिपेयरिंग स्टेटस</label>
+            <select id="repairStatus" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+              <option value="Pending">पेंडिंग (Pending)</option>
+              <option value="In-Progress">काम चालू (In-Progress)</option>
+              <option value="Ready">तैयार है (Ready to Deliver)</option>
+              <option value="Delivered">डिलीवर कर दिया (Delivered)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">समस्या / शिकायत (Fault)</label>
+          <input type="text" id="repairProblem" placeholder="जैसे डिस्प्ले फूटा हुआ, चार्जिंग जैक, बैटरी बदलना" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+        </div>
+
+        <!-- Offline Calculation Inputs -->
+        <div class="grid grid-cols-3 gap-2 bg-slate-950 p-3 rounded-xl border border-slate-800">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">कुल खर्च (₹)</label>
+            <input type="number" id="repairCost" min="0" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white font-bold">
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">एडवांस मिला (₹)</label>
+            <input type="number" id="repairAdvance" min="0" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-emerald-400 font-bold">
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">बाकी बैलेंस (₹)</label>
+            <div id="repairBalanceDisplay" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-black text-rose-400 flex items-center">₹0</div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-800 flex justify-end gap-2">
+          <button type="button" class="closeModalBtn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">रद्द करें</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-md">रिपेयरिंग रसीद बनाएं</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOMER UDHAR KHATA ENTRY -->
+  <div id="customerModal" class="modal fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <span class="p-2 rounded-lg bg-rose-500/10 text-rose-400"><i class="fa-solid fa-user-tag"></i></span>
+          <span id="customerModalTitle">ग्राहक उधार खाता</span>
+        </h3>
+        <button type="button" class="closeModalBtn text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="customerForm" class="space-y-4">
+        <input type="hidden" id="customerId">
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">ग्राहक का पूरा नाम *</label>
+          <input type="text" id="custName" required placeholder="जैसे मुकेश भाई" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">मोबाइल नंबर (WhatsApp के लिए) *</label>
+          <input type="tel" id="custPhone" required placeholder="98XXXXXXXX" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">उधार दिया (₹)</label>
+            <input type="number" id="custCredit" min="0" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-rose-400 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">जमा किया / Paid (₹)</label>
+            <input type="number" id="custPaid" min="0" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-emerald-400 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between text-xs">
+          <span class="text-slate-400">कुल बकाया राशि (Balance):</span>
+          <span id="custBalancePreview" class="text-sm font-black text-amber-400">₹0</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">विवरण / नोट (क्या सामान ले गए थे)</label>
+          <input type="text" id="custNotes" placeholder="जैसे 1 डिस्प्ले और चार्जर उधार लिया" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-rose-500">
+        </div>
+
+        <div class="pt-3 border-t border-slate-800 flex justify-end gap-2">
+          <button type="button" class="closeModalBtn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">रद्द करें</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-rose-500 text-white hover:bg-rose-400 shadow-md">खाता सेव करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PRINTABLE RECEIPT / BILL -->
+  <div id="receiptModal" class="modal fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-receipt text-amber-400"></i> डिजिटल रसीद (Slip)
+        </h3>
+        <button type="button" class="closeModalBtn text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Printable Slip Area -->
+      <div id="printableSlip" class="bg-white text-slate-900 p-4 rounded-xl text-xs font-mono space-y-3">
+        <div class="text-center border-b pb-2">
+          <h2 class="text-base font-black tracking-tight">मोबाइल केयर & टेलीकॉम</h2>
+          <p class="text-[10px] text-slate-600">स्मार्टफोन सेल्स, स्पेयर पार्ट्स व रिपेयरिंग</p>
+          <p class="text-[10px] text-slate-500" id="receiptDate">तारीख: 2025-01-01</p>
+        </div>
+        <div class="space-y-1 text-[11px]">
+          <div class="flex justify-between">
+            <span class="text-slate-600">रसीद संख्या:</span>
+            <span class="font-bold" id="receiptId">#RCP-001</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-600">ग्राहक:</span>
+            <span class="font-bold" id="receiptCustomer">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-600">सामान / काम:</span>
+            <span class="font-bold" id="receiptItem">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-600">पेमेंट मोड:</span>
+            <span class="font-bold uppercase" id="receiptMode">CASH</span>
+          </div>
+        </div>
+        <div class="border-t border-dashed pt-2 flex justify-between text-sm font-black">
+          <span>कुल रकम (Total):</span>
+          <span id="receiptAmount">₹0</span>
+        </div>
+        <div class="text-center text-[10px] text-slate-500 pt-2 border-t border-dashed">
+          धन्यवाद! फिर पधारें।<br>
+          (सामान की गारंटी बिल अनुसार होगी)
+        </div>
+      </div>
+
+      <div class="mt-4 flex gap-2">
+        <button id="printSlipBtn" class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-print"></i> प्रिंट करें (Print)
+        </button>
+        <button id="shareReceiptWhatsAppBtn" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp शेयर
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AUTHENTICATION (Login / Signup / Forgot OTP) -->
+  <div id="authModal" class="modal fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-cloud text-amber-400"></i>
+          <span id="authModalTitle">दुकानदार लॉगिन (Cloud Sync)</span>
+        </h3>
+        <button type="button" class="closeModalBtn text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Auth Switchers -->
+      <div class="flex bg-slate-950 p-1 rounded-xl mb-4 text-xs font-semibold">
+        <button id="switchLoginTab" class="flex-1 py-1.5 rounded-lg bg-amber-500 text-slate-950">लॉगिन (Login)</button>
+        <button id="switchRegisterTab" class="flex-1 py-1.5 rounded-lg text-slate-400 hover:text-white">नया खाता (Sign Up)</button>
+      </div>
+
+      <!-- Auth Form -->
+      <form id="authForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">ईमेल (Email) *</label>
+          <input type="email" id="authEmail" required placeholder="dukan@example.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+        </div>
+
+        <div id="passwordFieldContainer">
+          <label class="block text-xs font-medium text-slate-300 mb-1">पासवर्ड (Password) *</label>
+          <input type="password" id="authPassword" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+        </div>
+
+        <!-- Forgot Password Link -->
+        <div class="flex justify-end text-xs" id="forgotPassArea">
+          <button type="button" id="openForgotPassBtn" class="text-amber-400 hover:underline">पासवर्ड भूल गए? (Forgot?)</button>
+        </div>
+
+        <button type="submit" id="authSubmitBtn" class="w-full py-2.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-md">
+          लॉगिन करें
+        </button>
+      </form>
+
+      <!-- OTP Password Reset Section (Hidden initially) -->
+      <div id="forgotPasswordSection" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-3">
+        <h4 class="text-xs font-bold text-slate-200">Gmail OTP से पासवर्ड रीसेट करें</h4>
+        <div class="space-y-2">
+          <button type="button" id="requestOtpBtn" class="w-full py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-400 rounded-xl text-xs font-semibold border border-slate-700">
+            ईमेल पर OTP भेजें
+          </button>
+          <div id="otpInputArea" class="hidden space-y-2">
+            <input type="text" id="resetOtpValue" placeholder="6 अंकों का OTP दर्ज करें" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-white">
+            <input type="password" id="resetNewPassValue" placeholder="नया सुरक्षित पासवर्ड" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-white">
+            <button type="button" id="submitResetPassBtn" class="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold">
+              पासवर्ड बदलें
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Mobile Action Bar -->
+  <footer class="md:hidden fixed bottom-0 left-0 right-0 z-20 bg-slate-900 border-t border-slate-800 px-4 py-2 flex justify-around text-[10px] font-semibold text-slate-400">
+    <button class="flex flex-col items-center gap-1 active:text-amber-400" onclick="switchMainTab('transactions')">
+      <i class="fa-solid fa-book-open text-base"></i>
+      <span>बिक्री</span>
+    </button>
+    <button class="flex flex-col items-center gap-1 active:text-amber-400" onclick="switchMainTab('repairs')">
+      <i class="fa-solid fa-screwdriver-wrench text-base"></i>
+      <span>रिपेयरिंग</span>
+    </button>
+    <button class="flex flex-col items-center gap-1 active:text-amber-400" onclick="switchMainTab('udhar')">
+      <i class="fa-solid fa-hand-holding-dollar text-base"></i>
+      <span>उधार खाता</span>
+    </button>
+    <button class="flex flex-col items-center gap-1 text-amber-400" onclick="document.getElementById('openNewEntryModalBtn').click()">
+      <i class="fa-solid fa-circle-plus text-base"></i>
+      <span>नई एंट्री</span>
+    </button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
