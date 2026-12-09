@@ -1,0 +1,63 @@
+{
+  "backend": true,
+  "api_base_url": "https://trumpledroid-api.cloudbeta28624.workers.dev",
+  "roles": {
+    "user": ["own"]
+  },
+  "collections": {
+    "transactions": {
+      "fields": {
+        "type": "string",
+        "category": "string",
+        "description": "string",
+        "amount": "number",
+        "payment_mode": "string",
+        "customer_name": "string",
+        "date": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    },
+    "customers": {
+      "fields": {
+        "name": "string",
+        "phone": "string",
+        "total_credit": "number",
+        "total_paid": "number",
+        "balance": "number",
+        "notes": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    },
+    "repairs": {
+      "fields": {
+        "customer_name": "string",
+        "phone": "string",
+        "model": "string",
+        "problem": "string",
+        "estimated_cost": "number",
+        "advance": "number",
+        "balance": "number",
+        "status": "string",
+        "received_date": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    }
+  },
+  "logic": {
+    "repair_balance": {
+      "type": "calculation",
+      "inputs": ["estimated_cost", "advance"],
+      "formula": "estimated_cost - advance"
+    },
+    "customer_balance": {
+      "type": "calculation",
+      "inputs": ["total_credit", "total_paid"],
+      "formula": "total_credit - total_paid"
+    },
+    "net_cash_flow": {
+      "type": "calculation",
+      "inputs": ["cash_in", "cash_out"],
+      "formula": "cash_in - cash_out"
+    }
+  }
+}
