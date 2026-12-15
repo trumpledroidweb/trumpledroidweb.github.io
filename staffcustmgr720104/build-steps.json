@@ -1,0 +1,88 @@
+{
+  "steps": [
+    {
+      "step": 1,
+      "title": "Define App Configuration and Meta Information",
+      "description": "Initialize app-meta.json with standard naming conventions and project settings.",
+      "files": ["app-meta.json"],
+      "status": "pending"
+    },
+    {
+      "step": 2,
+      "title": "Configure Dynamic API Schema and Offline Calculations",
+      "description": "Specify the backend collections, role operations, and deterministic offline formula logic in api_schema.json.",
+      "files": ["api_schema.json"],
+      "status": "pending"
+    },
+    {
+      "step": 3,
+      "title": "Build Semantic HTML5 App Shell and Layout",
+      "description": "Construct accessible navigation bar, role badges, authentication card, customer workspace, staff portal, and interactive modals in index.html.",
+      "files": ["index.html"],
+      "status": "pending"
+    },
+    {
+      "step": 4,
+      "title": "Implement Tailwind and Responsive Stylesheet",
+      "description": "Style modern dashboards, photo previews, badges, responsive grids, and transitions in style.css.",
+      "files": ["style.css"],
+      "status": "pending"
+    },
+    {
+      "step": 5,
+      "title": "Implement Client-Side State and Session Manager",
+      "description": "Construct reactive token management, current user role persistence, and safe auth checks in script.js.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 6,
+      "title": "Implement User and Staff Authentication Flows",
+      "description": "Write handlers for Owner registration, Owner/Staff unified login, and password reset via OTP.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 7,
+      "title": "Implement Staff Account Administration for Owners",
+      "description": "Create staff management controller for creating, listing, and revoking staff credentials scoped to the owner.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 8,
+      "title": "Implement Client-Side Image Resizer and Canvas Compressor",
+      "description": "Write HTML5 Canvas utility to inspect and compress private photo uploads under the 200 KB (204,800 bytes) threshold.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 9,
+      "title": "Implement Private Image Worker Client with Object URL Management",
+      "description": "Connect to Image Worker for authenticated upload, retrieval with Bearer token, object URL caching, and clean memory revocation.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 10,
+      "title": "Implement Customer Record CRUD Operations",
+      "description": "Bind customer creation, editing, deleting, and query fetching with role-based scoping and clean creator tags.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 11,
+      "title": "Implement Offline Analytics and Deterministic Business Logic",
+      "description": "Calculate active ratios, lead distributions, and staff-to-customer volumes locally inside JavaScript.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 12,
+      "title": "Building staffcustmgr",
+      "description": "Final validation of authentication flows, role isolation, private photo streaming, and responsive UI components.",
+      "files": ["index.html", "style.css", "script.js", "api_schema.json", "app-meta.json"],
+      "status": "pending"
+    }
+  ]
+}
