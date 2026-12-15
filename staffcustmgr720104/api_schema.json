@@ -1,0 +1,30 @@
+{
+  "backend": true,
+  "api_base_url": "https://trumpledroid-api.cloudbeta28624.workers.dev",
+  "roles": {
+    "user": ["own"]
+  },
+  "collections": {
+    "customers": {
+      "fields": {
+        "name": "string",
+        "phone": "string",
+        "email": "string",
+        "location": "string",
+        "notes": "string",
+        "status": "string",
+        "photo_id": "string",
+        "creator_name": "string",
+        "creator_role": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    }
+  },
+  "logic": {
+    "customer_activity_rate": {
+      "type": "calculation",
+      "inputs": ["active_customers", "total_customers"],
+      "formula": "(active_customers / total_customers) * 100"
+    }
+  }
+}
