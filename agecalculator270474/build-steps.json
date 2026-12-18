@@ -1,0 +1,95 @@
+{
+  "steps": [
+    {
+      "step": 1,
+      "title": "Project Setup and Meta Configuration",
+      "description": "Establish core project configuration and application metadata.",
+      "files": ["app-meta.json", "api_schema.json"],
+      "status": "pending"
+    },
+    {
+      "step": 2,
+      "title": "Semantic HTML5 Shell & Navigation Structure",
+      "description": "Create responsive layout container, header, navigation tabs, and modal areas.",
+      "files": ["index.html"],
+      "status": "pending"
+    },
+    {
+      "step": 3,
+      "title": "Tailwind & Custom Styling Architecture",
+      "description": "Configure Tailwind CSS CDN and custom CSS animations, gradients, and custom utility classes.",
+      "files": ["style.css"],
+      "status": "pending"
+    },
+    {
+      "step": 4,
+      "title": "Precision Date Arithmetic Engine",
+      "description": "Implement calendar calculation logic accounting for leap years, month length variations, and exact year/month/day/hour breakdown.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 5,
+      "title": "Real-time Live Ticking Clock Counter",
+      "description": "Implement second-by-second ticking counter of total lived seconds, minutes, and exact fractional age.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 6,
+      "title": "Next Birthday Countdown & Weekday Predictor",
+      "description": "Calculate remaining days, hours, minutes, and seconds until the next anniversary plus upcoming milestone dates.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 7,
+      "title": "Life Statistics & Biological Estimates",
+      "description": "Compute estimated total heartbeats, total breaths, total sleep hours, and full day/week metrics.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 8,
+      "title": "Zodiac & Astrological Insights Engine",
+      "description": "Determine Western Zodiac sign, birth element, ruling planet, and Chinese Zodiac animal based on birth date.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 9,
+      "title": "Age Comparison & Age Difference Mode",
+      "description": "Provide a comparison calculator between two people showing exact age difference and ratio.",
+      "files": ["script.js", "index.html"],
+      "status": "pending"
+    },
+    {
+      "step": 10,
+      "title": "Saved Profiles & Local Persistence",
+      "description": "Allow saving named birthdays into browser localStorage with quick-access badges and instant recalculation.",
+      "files": ["script.js", "index.html"],
+      "status": "pending"
+    },
+    {
+      "step": 11,
+      "title": "Shareable Card and Clipboard Export",
+      "description": "Implement copy-to-clipboard summary and formatted age badge card generation.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 12,
+      "title": "UI Polish, Input Validation, and Edge Cases",
+      "description": "Refine form validation, past/future date boundary safety, and responsive mobile optimizations.",
+      "files": ["index.html", "style.css", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 13,
+      "title": "Building agecalculator",
+      "description": "Final build verification ensuring zero dependencies, offline resilience, and fluid interactions.",
+      "files": ["index.html", "style.css", "script.js", "app-meta.json", "api_schema.json"],
+      "status": "pending"
+    }
+  ]
+}
