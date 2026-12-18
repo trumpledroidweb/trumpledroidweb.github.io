@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>lumicalc — Beautiful Offline Calculator</title>
+  
+  <!-- Tailwind CSS v4 Browser CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-midnight min-h-screen font-['Plus_Jakarta_Sans',sans-serif] select-none text-slate-100 flex flex-col justify-between overflow-x-hidden antialiased">
+
+  <!-- Ambient Glowing Background Canvas/Blobs -->
+  <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-violet-600/20 blur-[120px] transition-all duration-700 glow-orb-1"></div>
+    <div class="absolute top-1/2 -right-32 w-96 h-96 rounded-full bg-cyan-500/20 blur-[130px] transition-all duration-700 glow-orb-2"></div>
+    <div class="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-pink-500/15 blur-[120px] transition-all duration-700 glow-orb-3"></div>
+  </div>
+
+  <!-- Top Header Navigation -->
+  <header class="w-full max-w-4xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-600 via-indigo-500 to-cyan-400 p-[1.5px] shadow-lg shadow-indigo-500/25 flex items-center justify-center">
+        <div class="w-full h-full bg-slate-900 rounded-[10px] flex items-center justify-center font-bold text-transparent bg-clip-text bg-gradient-to-tr from-violet-400 to-cyan-300 text-lg">
+          LC
+        </div>
+      </div>
+      <div>
+        <h1 class="text-base font-extrabold tracking-tight flex items-center gap-2">
+          <span>LumiCalc</span>
+          <span class="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Offline</span>
+        </h1>
+        <p class="text-[11px] text-slate-400 font-medium">Smart Mathematical Studio</p>
+      </div>
+    </div>
+
+    <!-- Quick Tool Action Buttons -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <!-- Mode Toggle: Standard / Scientific -->
+      <button id="toggle-scientific-btn" class="header-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 bg-slate-800/80 border border-slate-700/60 hover:bg-slate-700/80 hover:border-slate-600 transition cursor-pointer" title="Switch Calculator Mode">
+        <span id="sci-mode-label" class="text-violet-400">Basic</span>
+        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+      </button>
+
+      <!-- Unit Converter Modal Trigger -->
+      <button id="converter-modal-btn" class="header-btn p-2 rounded-lg bg-slate-800/80 border border-slate-700/60 hover:bg-slate-700/80 text-slate-300 transition cursor-pointer" title="Unit Converter">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+      </button>
+
+      <!-- History Drawer Trigger -->
+      <button id="history-drawer-btn" class="header-btn p-2 rounded-lg bg-slate-800/80 border border-slate-700/60 hover:bg-slate-700/80 text-slate-300 transition cursor-pointer relative" title="Calculation History">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <span id="history-badge" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 bg-cyan-400 rounded-full animate-pulse"></span>
+      </button>
+
+      <!-- Sound FX Toggle -->
+      <button id="sound-toggle-btn" class="header-btn p-2 rounded-lg bg-slate-800/80 border border-slate-700/60 hover:bg-slate-700/80 text-slate-300 transition cursor-pointer" title="Audio Feedback">
+        <svg id="sound-icon-on" class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+        <svg id="sound-icon-off" class="w-4 h-4 text-slate-500 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path></svg>
+      </button>
+
+      <!-- Theme Switcher Selector -->
+      <div class="relative">
+        <button id="theme-btn" class="header-btn p-2 rounded-lg bg-slate-800/80 border border-slate-700/60 hover:bg-slate-700/80 text-slate-300 transition cursor-pointer" title="Change Visual Theme">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4 4 4 0 014-4c.7 0 1.36.17 1.95.46a7 7 0 108.59-8.59A3.99 3.99 0 0117 3a4 4 0 014 4c0 1.25-.57 2.37-1.46 3.11M9 17h6m-3-3v6"></path></svg>
+        </button>
+        <div id="theme-dropdown" class="hidden absolute right-0 mt-2 w-36 rounded-xl bg-slate-900 border border-slate-800 shadow-2xl p-1 z-50">
+          <button data-set-theme="theme-midnight" class="w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-800 text-slate-200 flex items-center justify-between cursor-pointer">
+            <span>Midnight</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+          </button>
+          <button data-set-theme="theme-glass" class="w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-800 text-slate-200 flex items-center justify-between cursor-pointer">
+            <span>Cyber Aurora</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+          </button>
+          <button data-set-theme="theme-obsidian" class="w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-800 text-slate-200 flex items-center justify-between cursor-pointer">
+            <span>OLED Black</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-100"></span>
+          </button>
+          <button data-set-theme="theme-pearl" class="w-full text-left px-3 py-1.5 text-xs rounded-lg hover:bg-slate-800 text-slate-200 flex items-center justify-between cursor-pointer">
+            <span>Pearl Light</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Calculator Workspace -->
+  <main class="w-full max-w-4xl mx-auto px-4 py-2 flex-1 flex flex-col justify-center items-center">
+    
+    <div id="calculator-card" class="w-full max-w-md sm:max-w-xl transition-all duration-300 rounded-3xl p-4 sm:p-6 bg-slate-900/70 border border-slate-800/80 shadow-2xl backdrop-blur-2xl relative overflow-hidden">
+      
+      <!-- Top Decorative Gloss Strip -->
+      <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-violet-400/30 to-transparent"></div>
+
+      <!-- DISPLAY CONSOLE -->
+      <div class="display-container bg-slate-950/70 rounded-2xl p-4 mb-4 border border-slate-800/60 shadow-inner flex flex-col justify-between min-h-[140px] relative transition-all">
+        
+        <!-- Status Bar within display -->
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400 pb-1">
+          <div class="flex items-center gap-2">
+            <span id="rad-deg-indicator" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-violet-400 uppercase tracking-wider cursor-pointer select-none hover:bg-slate-700 transition" title="Toggle Radians / Degrees">DEG</span>
+            <span id="memory-indicator" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-950/80 border border-cyan-800/60 text-cyan-400 uppercase tracking-wider">M</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="copy-display-btn" class="text-[11px] hover:text-cyan-300 transition flex items-center gap-1 cursor-pointer" title="Copy answer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+              <span>Copy</span>
+            </button>
+            <span id="copied-toast" class="hidden text-emerald-400 text-[10px] font-sans font-semibold">Copied!</span>
+          </div>
+        </div>
+
+        <!-- Expression Formula Line -->
+        <div class="overflow-x-auto overflow-y-hidden text-right whitespace-nowrap scrollbar-none py-1">
+          <div id="expression-display" class="font-mono text-slate-400 text-base sm:text-lg tracking-wider min-h-[28px] flex items-center justify-end select-text"></div>
+        </div>
+
+        <!-- Primary Output / Result Line -->
+        <div class="flex items-baseline justify-between gap-2 overflow-x-auto whitespace-nowrap scrollbar-none select-text">
+          <span id="equal-sign-indicator" class="text-xl sm:text-2xl text-slate-600 font-mono select-none">=</span>
+          <div id="main-display" class="font-mono text-3xl sm:text-5xl font-bold tracking-tight text-white select-text transition-all duration-150">
+            0
+          </div>
+        </div>
+      </div>
+
+      <!-- MEMORY BAR -->
+      <div class="grid grid-cols-5 gap-1.5 mb-3 text-xs font-semibold">
+        <button class="mem-btn py-1.5 rounded-lg bg-slate-800/50 hover:bg-slate-700/60 text-slate-400 hover:text-white border border-slate-800 transition cursor-pointer" data-action="mc">MC</button>
+        <button class="mem-btn py-1.5 rounded-lg bg-slate-800/50 hover:bg-slate-700/60 text-slate-400 hover:text-white border border-slate-800 transition cursor-pointer" data-action="mr">MR</button>
+        <button class="mem-btn py-1.5 rounded-lg bg-slate-800/50 hover:bg-slate-700/60 text-slate-400 hover:text-white border border-slate-800 transition cursor-pointer" data-action="m-plus">M+</button>
+        <button class="mem-btn py-1.5 rounded-lg bg-slate-800/50 hover:bg-slate-700/60 text-slate-400 hover:text-white border border-slate-800 transition cursor-pointer" data-action="m-minus">M-</button>
+        <button class="mem-btn py-1.5 rounded-lg bg-slate-800/50 hover:bg-slate-700/60 text-slate-400 hover:text-white border border-slate-800 transition cursor-pointer" data-action="ms">MS</button>
+      </div>
+
+      <!-- SCIENTIFIC FUNCTION TRAY (Expands when Scientific is toggled) -->
+      <div id="scientific-tray" class="hidden grid grid-cols-5 gap-1.5 sm:gap-2 mb-3 transition-all duration-300">
+        <button class="sci-btn" data-fn="rad-deg">RAD/DEG</button>
+        <button class="sci-btn" data-fn="sin">sin</button>
+        <button class="sci-btn" data-fn="cos">cos</button>
+        <button class="sci-btn" data-fn="tan">tan</button>
+        <button class="sci-btn" data-fn="fact">x!</button>
+
+        <button class="sci-btn" data-fn="ln">ln</button>
+        <button class="sci-btn" data-fn="log">log₁₀</button>
+        <button class="sci-btn" data-fn="sqrt">√x</button>
+        <button class="sci-btn" data-fn="pow">xʸ</button>
+        <button class="sci-btn" data-fn="inv">1/x</button>
+
+        <button class="sci-btn" data-fn="pi">π</button>
+        <button class="sci-btn" data-fn="e">e</button>
+        <button class="sci-btn" data-fn="square">x²</button>
+        <button class="sci-btn" data-fn="cbrt">∛x</button>
+        <button class="sci-btn" data-fn="abs">|x|</button>
+      </div>
+
+      <!-- STANDARD KEYPAD GRID -->
+      <div class="grid grid-cols-4 gap-2 sm:gap-2.5">
+        <!-- Row 1 -->
+        <button class="calc-btn btn-func" data-action="clear" title="Clear all (Escape / C)">AC</button>
+        <button class="calc-btn btn-func" data-action="backspace" title="Delete backspace (Backspace)">
+          <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z"></path></svg>
+        </button>
+        <button class="calc-btn btn-func" data-val="%" title="Percentage">%</button>
+        <button class="calc-btn btn-operator" data-val="÷" title="Divide (/)">÷</button>
+
+        <!-- Row 2 -->
+        <button class="calc-btn btn-num" data-val="7">7</button>
+        <button class="calc-btn btn-num" data-val="8">8</button>
+        <button class="calc-btn btn-num" data-val="9">9</button>
+        <button class="calc-btn btn-operator" data-val="×" title="Multiply (*)">×</button>
+
+        <!-- Row 3 -->
+        <button class="calc-btn btn-num" data-val="4">4</button>
+        <button class="calc-btn btn-num" data-val="5">5</button>
+        <button class="calc-btn btn-num" data-val="6">6</button>
+        <button class="calc-btn btn-operator" data-val="-" title="Subtract (-)">−</button>
+
+        <!-- Row 4 -->
+        <button class="calc-btn btn-num" data-val="1">1</button>
+        <button class="calc-btn btn-num" data-val="2">2</button>
+        <button class="calc-btn btn-num" data-val="3">3</button>
+        <button class="calc-btn btn-operator" data-val="+" title="Add (+)">+</button>
+
+        <!-- Row 5 -->
+        <button class="calc-btn btn-func" data-action="negate" title="Toggle positive/negative">±</button>
+        <button class="calc-btn btn-num" data-val="0">0</button>
+        <button class="calc-btn btn-num" data-val="." title="Decimal point">.</button>
+        <button class="calc-btn btn-equals" data-action="equals" title="Calculate result (Enter / =)">=</button>
+      </div>
+
+      <!-- Quick Parentheses Bar -->
+      <div class="grid grid-cols-2 gap-2 mt-2">
+        <button class="calc-btn btn-func text-sm py-2" data-val="(">(</button>
+        <button class="calc-btn btn-func text-sm py-2" data-val=")">)</button>
+      </div>
+
+    </div>
+
+    <!-- Keyboard Shortcuts Hint -->
+    <div class="mt-4 text-center text-xs text-slate-500 hidden sm:block">
+      <span>Supported Keys: </span>
+      <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 font-mono text-[10px]">0-9</kbd>
+      <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 font-mono text-[10px]">+ - * /</kbd>
+      <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 font-mono text-[10px]">Enter</kbd>
+      <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 font-mono text-[10px]">Esc</kbd>
+      <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 font-mono text-[10px]">Backspace</kbd>
+    </div>
+  </main>
+
+  <!-- OFFLINE UNIT CONVERTER MODAL -->
+  <div id="unit-modal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-200">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 w-full max-w-md shadow-2xl relative">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-violet-600/20 text-violet-400 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+          </div>
+          <h2 class="font-bold text-slate-100 text-base">Offline Unit Converter</h2>
+        </div>
+        <button id="close-converter-btn" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="space-y-4 pt-4">
+        <!-- Category Selector -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1.5">Conversion Category</label>
+          <div class="grid grid-cols-3 gap-1.5" id="unit-category-pills">
+            <button class="unit-pill active" data-category="length">Length</button>
+            <button class="unit-pill" data-category="mass">Weight</button>
+            <button class="unit-pill" data-category="temp">Temperature</button>
+            <button class="unit-pill" data-category="digital">Data</button>
+            <button class="unit-pill" data-category="speed">Speed</button>
+            <button class="unit-pill" data-category="area">Area</button>
+          </div>
+        </div>
+
+        <!-- Input From -->
+        <div class="space-y-1">
+          <span class="text-xs text-slate-400 font-medium">From</span>
+          <div class="flex gap-2">
+            <input type="number" id="converter-from-value" value="1" step="any" class="w-2/3 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono text-base focus:outline-none focus:border-violet-500">
+            <select id="converter-from-unit" class="w-1/3 bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-sm text-slate-200 focus:outline-none focus:border-violet-500"></select>
+          </div>
+        </div>
+
+        <div class="flex justify-center -my-1">
+          <button id="swap-units-btn" class="p-1.5 rounded-full bg-slate-800 border border-slate-700 text-violet-400 hover:bg-slate-700 cursor-pointer" title="Swap units">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path></svg>
+          </button>
+        </div>
+
+        <!-- Output To -->
+        <div class="space-y-1">
+          <span class="text-xs text-slate-400 font-medium">To</span>
+          <div class="flex gap-2">
+            <input type="text" id="converter-to-value" readonly class="w-2/3 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2 text-cyan-400 font-mono text-base font-semibold focus:outline-none select-text">
+            <select id="converter-to-unit" class="w-1/3 bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-sm text-slate-200 focus:outline-none focus:border-violet-500"></select>
+          </div>
+        </div>
+
+        <button id="paste-to-calc-btn" class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs tracking-wide transition shadow-lg shadow-violet-600/30 flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          Insert Result Into Calculator
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALCULATION HISTORY DRAWER -->
+  <aside id="history-drawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-slate-900 border-l border-slate-800 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+    <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <h2 class="font-bold text-slate-100 text-sm">Calculation History</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="clear-history-btn" class="text-xs text-rose-400 hover:text-rose-300 transition cursor-pointer" title="Clear History">Clear</button>
+        <button id="close-history-btn" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- History Items List -->
+    <div id="history-list" class="flex-1 overflow-y-auto p-3 space-y-2">
+      <!-- Injected via script.js -->
+    </div>
+
+    <!-- History Footer -->
+    <div class="p-3 border-t border-slate-800/80 bg-slate-950/40 text-center text-[11px] text-slate-500">
+      Click any calculation to recall result
+    </div>
+  </aside>
+
+  <!-- Overlay for drawer -->
+  <div id="drawer-backdrop" class="fixed inset-0 bg-black/60 z-40 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <!-- Footer Info -->
+  <footer class="w-full max-w-4xl mx-auto px-4 py-3 text-center text-[11px] text-slate-500 flex items-center justify-between">
+    <span>LumiCalc • 100% Offline Progressive App</span>
+    <span class="flex items-center gap-1.5">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+      Ready & Storage Active
+    </span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
