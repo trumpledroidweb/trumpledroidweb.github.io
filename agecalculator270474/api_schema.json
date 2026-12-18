@@ -1,0 +1,27 @@
+{
+  "backend": false,
+  "roles": {},
+  "collections": {},
+  "logic": {
+    "exact_age": {
+      "type": "calculation",
+      "inputs": ["birth_date", "target_date"],
+      "formula": "calendar_diff(birth_date, target_date)"
+    },
+    "next_birthday_countdown": {
+      "type": "calculation",
+      "inputs": ["birth_date", "current_date"],
+      "formula": "next_anniversary(birth_date, current_date) - current_date"
+    },
+    "life_metrics": {
+      "type": "calculation",
+      "inputs": ["total_days"],
+      "formula": "days_to_units(total_days)"
+    },
+    "age_difference": {
+      "type": "calculation",
+      "inputs": ["birth_date_1", "birth_date_2"],
+      "formula": "abs(birth_date_1 - birth_date_2)"
+    }
+  }
+}
