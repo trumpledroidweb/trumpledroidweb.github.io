@@ -1,0 +1,88 @@
+{
+  "steps": [
+    {
+      "step": 1,
+      "title": "Project Structure and Meta Setup",
+      "description": "Configure app metadata and project structure for LumiCalc offline web app.",
+      "files": ["app-meta.json", "api_schema.json"],
+      "status": "pending"
+    },
+    {
+      "step": 2,
+      "title": "HTML Shell and Tailwind Layout",
+      "description": "Set up semantic HTML skeleton with Tailwind CSS v4 CDN, Lucide icons, and responsive container.",
+      "files": ["index.html"],
+      "status": "pending"
+    },
+    {
+      "step": 3,
+      "title": "Custom Glassmorphic Styling and Animations",
+      "description": "Add custom keyframe animations, glassmorphism backdrop filters, theme palettes, and tactile ripple effects in CSS.",
+      "files": ["style.css"],
+      "status": "pending"
+    },
+    {
+      "step": 4,
+      "title": "Web Audio Haptic Tone Synthesizer",
+      "description": "Implement pure Web Audio API synthesizer for offline haptic audio click feedback.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 5,
+      "title": "Display Engine & Live Expression Evaluator",
+      "description": "Create real-time mathematical expression tokenizer, parser, and formatting engine with live evaluation previews.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 6,
+      "title": "Scientific Engine & Advanced Functions",
+      "description": "Implement trigonometry (deg/rad), factorials, logarithms, powers, roots, and mathematical constants.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 7,
+      "title": "Memory Registers & State Management",
+      "description": "Build memory operations (MC, MR, M+, M-, MS) with persistent visual memory indicators.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 8,
+      "title": "Unit Converter Modal and Conversion Engine",
+      "description": "Integrate offline multi-category unit converter for length, mass, temperature, area, volume, and data storage.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 9,
+      "title": "Calculation History Drawer & Local Persistence",
+      "description": "Develop calculation history drawer with restore, copy, clear, and local storage retention.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 10,
+      "title": "Keyboard Navigation & Physical Keymap Engine",
+      "description": "Map keyboard keys and numpads with on-screen visual pressed state feedback.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 11,
+      "title": "Theme Customizer & Accessibility Controls",
+      "description": "Provide instant Dark, Midnight OLED, Cyberpunk, and Clean Pearl themes with automatic saving.",
+      "files": ["style.css", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 12,
+      "title": "Building lumicalc",
+      "description": "Finalize integration, verify responsive viewport performance, and polish offline calculator experience.",
+      "files": ["index.html", "style.css", "script.js"],
+      "status": "pending"
+    }
+  ]
+}
