@@ -1,0 +1,233 @@
+/* Base styling & transitions */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Scrollbars */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* THEMES */
+body.theme-midnight {
+  background-color: #0b0f19;
+  color: #f1f5f9;
+}
+body.theme-midnight #calculator-card {
+  background: rgba(15, 23, 42, 0.75);
+  border-color: rgba(51, 65, 85, 0.5);
+  box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.8), 0 0 35px rgba(99, 102, 241, 0.12);
+}
+
+body.theme-glass {
+  background: #060913;
+  color: #f8fafc;
+}
+body.theme-glass #calculator-card {
+  background: rgba(13, 20, 36, 0.65);
+  border-color: rgba(6, 182, 212, 0.25);
+  box-shadow: 0 25px 70px -15px rgba(6, 182, 212, 0.15), 0 0 45px rgba(139, 92, 246, 0.15);
+}
+body.theme-glass .glow-orb-2 {
+  background-color: rgba(6, 182, 212, 0.35);
+}
+
+body.theme-obsidian {
+  background-color: #000000;
+  color: #ffffff;
+}
+body.theme-obsidian #calculator-card {
+  background: #080808;
+  border-color: #1f1f1f;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95);
+}
+
+body.theme-pearl {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+body.theme-pearl #calculator-card {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(203, 213, 225, 0.8);
+  box-shadow: 0 25px 50px -12px rgba(100, 116, 139, 0.2);
+}
+body.theme-pearl .display-container {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+body.theme-pearl #main-display {
+  color: #0f172a;
+}
+body.theme-pearl #expression-display {
+  color: #64748b;
+}
+body.theme-pearl .calc-btn.btn-num {
+  background: #ffffff;
+  color: #1e293b;
+  border-color: #e2e8f0;
+}
+body.theme-pearl .calc-btn.btn-num:hover {
+  background: #f1f5f9;
+}
+body.theme-pearl .calc-btn.btn-func {
+  background: #e2e8f0;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+body.theme-pearl .header-btn {
+  background: #ffffff;
+  color: #334155;
+  border-color: #e2e8f0;
+}
+body.theme-pearl #unit-modal > div,
+body.theme-pearl #history-drawer {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #e2e8f0;
+}
+
+/* Calculator Action Buttons */
+.calc-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: all 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  outline: none;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+.calc-btn:active, .calc-btn.key-pressed {
+  transform: scale(0.94);
+  filter: brightness(1.2);
+}
+
+/* Numeric Buttons */
+.btn-num {
+  background: rgba(30, 41, 59, 0.6);
+  color: #f8fafc;
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  backdrop-filter: blur(8px);
+}
+.btn-num:hover {
+  background: rgba(51, 65, 85, 0.8);
+  border-color: rgba(100, 116, 139, 0.8);
+}
+
+/* Operator Buttons */
+.btn-operator {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  font-size: 1.45rem;
+}
+.btn-operator:hover {
+  background: rgba(99, 102, 241, 0.3);
+  color: #ffffff;
+  border-color: rgba(129, 140, 248, 0.6);
+}
+
+/* Function Buttons (AC, Del, %) */
+.btn-func {
+  background: rgba(30, 41, 59, 0.9);
+  color: #cbd5e1;
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  font-size: 1rem;
+}
+.btn-func:hover {
+  background: rgba(51, 65, 85, 0.9);
+  color: #ffffff;
+}
+
+/* Equal Button */
+.btn-equals {
+  background: linear-gradient(135deg, #6366f1, #06b6d4);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 1.5rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.5);
+}
+.btn-equals:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 10px 25px -4px rgba(6, 182, 212, 0.6);
+}
+
+/* Scientific Tray Buttons */
+.sci-btn {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.6rem 0.25rem;
+  border-radius: 0.65rem;
+  background: rgba(30, 41, 59, 0.45);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+.sci-btn:hover {
+  background: rgba(51, 65, 85, 0.7);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.4);
+}
+.sci-btn:active {
+  transform: scale(0.95);
+}
+
+/* Unit Converter Pills */
+.unit-pill {
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  background: rgba(15, 23, 42, 0.6);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.unit-pill:hover {
+  background: rgba(30, 41, 59, 0.8);
+  color: #f1f5f9;
+}
+.unit-pill.active {
+  background: #6366f1;
+  color: #ffffff;
+  border-color: #818cf8;
+}
+
+/* Ripple effect container */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-anim 500ms linear;
+  background-color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+@keyframes ripple-anim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
