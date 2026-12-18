@@ -1,0 +1,22 @@
+{
+  "backend": false,
+  "roles": {},
+  "collections": {},
+  "logic": {
+    "arithmetic_calculation": {
+      "type": "calculation",
+      "inputs": ["expression"],
+      "formula": "evaluate(expression)"
+    },
+    "scientific_math": {
+      "type": "calculation",
+      "inputs": ["angleMode", "value", "operator"],
+      "formula": "scientificFn(operator, value, angleMode)"
+    },
+    "unit_conversion": {
+      "type": "calculation",
+      "inputs": ["value", "sourceUnit", "targetUnit"],
+      "formula": "(value * sourceRatio) / targetRatio"
+    }
+  }
+}
