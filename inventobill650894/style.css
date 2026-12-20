@@ -23,29 +23,7 @@
   background: #94a3b8;
 }
 
-/* Print styles for authentic invoice generation */
-@media print {
-  body * {
-    visibility: hidden;
-  }
-  #printableInvoice, #printableInvoice * {
-    visibility: visible;
-  }
-  #printableInvoice {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    margin: 0;
-    padding: 24px;
-    background: white;
-  }
-  .no-print {
-    display: none !important;
-  }
-}
-
-/* Badge and micro styling */
+/* Status Badges */
 .badge-paid {
   background-color: #dcfce7;
   color: #15803d;
@@ -66,8 +44,30 @@
   background-color: #f8fafc;
 }
 
-/* Smooth modal fade */
+/* Smooth modal backdrop */
 .modal-backdrop {
   background-color: rgba(15, 23, 42, 0.6);
   backdrop-filter: blur(2px);
+}
+
+/* Print styling */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printableInvoice, #printableInvoice * {
+    visibility: visible;
+  }
+  #printableInvoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 24px;
+    background: white;
+  }
+  .no-print {
+    display: none !important;
+  }
 }
