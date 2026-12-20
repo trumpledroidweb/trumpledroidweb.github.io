@@ -3,77 +3,77 @@
     {
       "step": 1,
       "title": "Analyze Partial Payment Bug & Accounting Principles",
-      "description": "Identify the flawed due_balance calculation where partial payment was resetting remaining balance to zero instead of grand_total - total_valid_payments.",
+      "description": "Identify flawed due_balance calculation where partial payments incorrectly cleared outstanding balances instead of calculating grand_total - total_valid_payments.",
       "files": ["script.js"],
       "status": "pending"
     },
     {
       "step": 2,
-      "title": "Define Backend API Schema & Accounting Entities",
-      "description": "Configure dynamic collections for invoices, customers, payments, and inventory products with deterministic calculation definitions.",
+      "title": "Configure Dynamic Cloud API Schema",
+      "description": "Define data contracts for invoices, customer receivables, payments, and product stock with offline logic definitions.",
       "files": ["api_schema.json"],
       "status": "pending"
     },
     {
       "step": 3,
-      "title": "Create Modern Invoice & Billing UI Layout",
-      "description": "Design clean, high-density dashboard, invoice generator, customer ledger, and financial audit sections using Tailwind CSS v4 CDN.",
+      "title": "Refine Invoice & Billing UI Layout",
+      "description": "Implement modern, high-density dashboard, invoice generator, customer ledger, and audit log interfaces using Tailwind CSS v4 CDN.",
       "files": ["index.html", "style.css"],
       "status": "pending"
     },
     {
       "step": 4,
-      "title": "Implement Generic API & Session Manager",
-      "description": "Build resilient API client for /register, /login, /request-otp, /reset-password, and /data endpoints with automatic demo fallback.",
+      "title": "Implement Cloud API Client & Session Manager",
+      "description": "Configure resilient API connector for authentication, OTP password recovery, and generic /data CRUD persistence.",
       "files": ["script.js"],
       "status": "pending"
     },
     {
       "step": 5,
-      "title": "Implement Precise Local Financial Calculation Engine",
-      "description": "Build native JavaScript math engine for exact cent-precision calculation of due balance, payment status, and customer receivables.",
+      "title": "Implement Deterministic Native Financial Math Engine",
+      "description": "Enforce cent-accurate currency arithmetic: due_balance = grand_total - total_valid_payments, with strict status allocation.",
       "files": ["script.js"],
       "status": "pending"
     },
     {
       "step": 6,
-      "title": "Build Invoice Creation & Line Items Management",
-      "description": "Support dynamic item rows, tax/discount calculation, and instantaneous real-time balance previews as the user inputs payment values.",
+      "title": "Fix Invoice Generation & Real-Time Balance Preview",
+      "description": "Calculate subtotal, grand total, and due balance dynamically as the user inputs partial payment amounts before submission.",
       "files": ["script.js", "index.html"],
       "status": "pending"
     },
     {
       "step": 7,
-      "title": "Fix Customer Outstanding Credit Synchronization",
-      "description": "Ensure customer ledger outstanding balance increases precisely by the invoice due_balance and decreases upon subsequent payments.",
+      "title": "Synchronize Customer Outstanding Credit Ledger",
+      "description": "Guarantee customer ledger balances increase exactly by invoice due_balance and update upon every subsequent installment.",
       "files": ["script.js"],
       "status": "pending"
     },
     {
       "step": 8,
-      "title": "Implement Partial Payment Ledger & Follow-up Payments",
-      "description": "Allow recording subsequent installment payments against partially paid invoices, updating remaining balance and status in real time.",
-      "files": ["script.js"],
+      "title": "Build Follow-up Installment Payments Flow",
+      "description": "Allow recording subsequent payments on partially paid invoices to diminish remaining balance down to full settlement.",
+      "files": ["script.js", "index.html"],
       "status": "pending"
     },
     {
       "step": 9,
-      "title": "Fix Printable Invoice Document & Receipt Preview",
-      "description": "Ensure print modal and PDF view explicitly render Total, Paid To Date, Remaining Due Balance, and PARTIALLY PAID badge.",
+      "title": "Fix Invoice Preview & Printable Document Display",
+      "description": "Ensure preview modal and print view reflect Grand Total, Paid To Date, Remaining Due Balance, and PARTIALLY PAID badge.",
       "files": ["index.html", "style.css", "script.js"],
       "status": "pending"
     },
     {
       "step": 10,
-      "title": "Add Built-in Accounting Verification Test Suite",
-      "description": "Implement interactive test cases for $1200 total with $80 paid, $1200 full payment, and zero payment scenarios with instant verification alerts.",
+      "title": "Integrate Interactive QA Verification Suite",
+      "description": "Provide automated test runners for $1200/$80 partial, $1200/$1200 full, and $1200/$0 zero payment test cases with assertions.",
       "files": ["script.js", "index.html"],
       "status": "pending"
     },
     {
       "step": 11,
       "title": "Building inventobill",
-      "description": "Finalize styles, audit responsive layout, and verify end-to-end data flow and persistent accounting consistency.",
+      "description": "Final audit of styling, end-to-end data integrity, and cross-module accounting consistency.",
       "files": ["index.html", "style.css", "script.js", "api_schema.json", "app-meta.json"],
       "status": "pending"
     }
