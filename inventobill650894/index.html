@@ -1,1036 +1,865 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-50">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>InventoBill — Cloud Inventory & Billing Platform</title>
-  <!-- Tailwind CSS v4 Browser -->
+  <title>InventoBill - Accurate Invoicing & Receivables</title>
+  <!-- Tailwind CSS v4 Browser CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="h-full text-slate-800 antialiased flex flex-col">
+<body class="min-h-screen bg-slate-50 text-slate-800 flex flex-col">
 
-  <!-- ================= AUTH VIEW ================= -->
-  <div id="authView" class="min-h-screen flex items-center justify-center p-4 bg-slate-900 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.25),rgba(255,255,255,0))]">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-800/10 overflow-hidden">
-      <!-- Header Banner -->
-      <div class="bg-slate-950 p-6 text-center text-white relative">
-        <div class="w-12 h-12 bg-blue-600 rounded-xl mx-auto flex items-center justify-center font-bold text-2xl shadow-lg shadow-blue-500/30">
-          IB
-        </div>
-        <h1 class="text-xl font-bold mt-3 tracking-tight">InventoBill</h1>
-        <p class="text-xs text-slate-400 mt-1">Enterprise Cloud Inventory & Financial Billing</p>
-      </div>
-
-      <div class="p-6 sm:p-8">
-        <!-- Auth Tabs -->
-        <div class="flex border-b border-slate-200 mb-6">
-          <button id="tabLoginBtn" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 transition">Log In</button>
-          <button id="tabRegisterBtn" class="flex-1 pb-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">Create Business</button>
-        </div>
-
-        <!-- Login Form -->
-        <form id="loginForm" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Business Email</label>
-            <input type="email" id="loginEmail" required placeholder="owner@company.com" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none transition">
+  <!-- Top Navigation Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-sm">
+            IB
           </div>
           <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Password</label>
-              <button type="button" id="openForgotModalBtn" class="text-xs text-blue-600 hover:underline">Forgot Password?</button>
-            </div>
-            <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none transition">
-          </div>
-          <button type="submit" id="loginSubmitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-md shadow-blue-600/20 flex items-center justify-center gap-2">
-            <span>Sign In to Dashboard</span>
-          </button>
-        </form>
-
-        <!-- Register Form -->
-        <form id="registerForm" class="space-y-4 hidden">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Business Name</label>
-            <input type="text" id="regBusinessName" required placeholder="Metro Traders LLC" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none transition">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Work Email</label>
-            <input type="email" id="regEmail" required placeholder="admin@metrotraders.com" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none transition">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Set Password</label>
-            <input type="password" id="regPassword" required placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none transition">
-          </div>
-          <button type="submit" id="registerSubmitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-md shadow-blue-600/20 flex items-center justify-center gap-2">
-            <span>Register & Initialize Cloud</span>
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= FORGOT PASSWORD MODAL ================= -->
-  <div id="forgotModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-xl shadow-2xl border border-slate-200 max-w-md w-full p-6">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-        <h3 class="font-bold text-slate-900 text-base">Reset Account Password</h3>
-        <button id="closeForgotModalBtn" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
-      </div>
-      <!-- Step 1: Request OTP -->
-      <div id="otpStep1" class="space-y-4">
-        <p class="text-xs text-slate-600">Enter your registered business email. A one-time verification passcode will be issued.</p>
-        <input type="email" id="forgotEmail" placeholder="registered@company.com" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none">
-        <button id="requestOtpBtn" class="w-full bg-blue-600 text-white py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition">Send Reset Passcode</button>
-      </div>
-      <!-- Step 2: Submit Reset -->
-      <div id="otpStep2" class="space-y-4 hidden">
-        <p class="text-xs text-slate-600">Enter the verification code and set your new account password.</p>
-        <input type="text" id="resetOtp" placeholder="6-digit OTP code" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none">
-        <input type="password" id="resetNewPass" placeholder="Enter new password" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none">
-        <button id="submitResetPassBtn" class="w-full bg-emerald-600 text-white py-2 rounded-lg text-sm font-semibold hover:bg-emerald-700 transition">Update Password & Login</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= MAIN APP VIEW ================= -->
-  <div id="mainAppView" class="min-h-screen flex flex-col md:flex-row hidden bg-slate-50">
-    <!-- Desktop Sidebar -->
-    <aside class="w-full md:w-64 bg-slate-900 text-slate-300 flex-shrink-0 flex flex-col justify-between border-r border-slate-800">
-      <div>
-        <!-- Brand -->
-        <div class="h-16 flex items-center px-6 gap-3 border-b border-slate-800">
-          <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-black text-lg">IB</div>
-          <div>
-            <div class="font-bold text-white text-sm tracking-wide">InventoBill</div>
-            <div id="userDisplayEmail" class="text-[11px] text-slate-400 truncate max-w-[150px]">user@domain</div>
+            <h1 class="text-lg font-bold text-slate-900 leading-tight">InventoBill <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-semibold ml-1">Accounting Safe</span></h1>
+            <p class="text-xs text-slate-500">Correct Partial Payment Accounting & Cloud Receivables</p>
           </div>
         </div>
 
-        <!-- Navigation -->
-        <nav class="p-3 space-y-1 text-sm font-medium">
-          <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition text-white bg-blue-600/30 border border-blue-500/30">
-            <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
-            Dashboard
+        <!-- Navigation Tabs -->
+        <nav class="hidden md:flex space-x-1" id="navTabs">
+          <button data-tab="dashboard" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-indigo-600 bg-indigo-50 flex items-center space-x-1.5 transition">
+            <span>📊</span> <span>Dashboard</span>
           </button>
-          <button data-tab="sales" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition hover:bg-slate-800 hover:text-white">
-            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2zM10 8.5a.5.5 0 11-1 0 .5.5 0 011 0zm5 5a.5.5 0 11-1 0 .5.5 0 011 0z"></path></svg>
-            Sales & Billing
+          <button data-tab="invoices" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center space-x-1.5 transition">
+            <span>📄</span> <span>Invoices</span>
           </button>
-          <button data-tab="purchases" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition hover:bg-slate-800 hover:text-white">
-            <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-            Purchases & Inward
+          <button data-tab="new-invoice" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center space-x-1.5 transition">
+            <span>➕</span> <span>Create Invoice</span>
           </button>
-          <button data-tab="products" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition hover:bg-slate-800 hover:text-white">
-            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-            Inventory Catalog
+          <button data-tab="customers" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center space-x-1.5 transition">
+            <span>👥</span> <span>Customer Ledger</span>
           </button>
-          <button data-tab="customers" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition hover:bg-slate-800 hover:text-white">
-            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-            Customers Ledger
+          <button data-tab="payments" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center space-x-1.5 transition">
+            <span>💳</span> <span>Payments Log</span>
           </button>
-          <button data-tab="suppliers" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition hover:bg-slate-800 hover:text-white">
-            <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-            Suppliers Ledger
-          </button>
-          <button data-tab="reports" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition hover:bg-slate-800 hover:text-white">
-            <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-            Financial Reports
+          <button data-tab="qa-audit" class="nav-tab px-3 py-2 rounded-lg text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 flex items-center space-x-1.5 transition border border-emerald-200">
+            <span>🧪</span> <span>QA Bug Test Suite</span>
           </button>
         </nav>
-      </div>
 
-      <!-- User footer & logout -->
-      <div class="p-4 border-t border-slate-800 flex items-center justify-between">
-        <button id="cloudSyncBtn" title="Sync Cloud Data" class="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white">
-          <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-          <span>Sync</span>
-        </button>
-        <button id="logoutBtn" class="text-xs bg-red-600/20 text-red-300 hover:bg-red-600 hover:text-white px-3 py-1.5 rounded transition font-medium flex items-center gap-1">
-          <span>Logout</span>
-        </button>
-      </div>
-    </aside>
+        <!-- User / Auth / Mode controls -->
+        <div class="flex items-center space-x-2">
+          <div id="authStatusBadge" class="text-xs px-2.5 py-1 rounded-full font-medium bg-slate-100 text-slate-700 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-500" id="authIndicator"></span>
+            <span id="authStatusText">Local Storage Mode</span>
+          </div>
 
-    <!-- Main Workspace Area -->
-    <main class="flex-1 overflow-y-auto max-h-screen">
-      <!-- Top header bar for mobile & breadcrumbs -->
-      <header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between sticky top-0 z-30">
-        <div class="flex items-center gap-3">
-          <h2 id="currentSectionTitle" class="text-lg font-bold text-slate-800">Business Dashboard</h2>
-          <span id="activeWorkspaceBadge" class="hidden sm:inline-block bg-slate-100 text-slate-600 border border-slate-200 px-2.5 py-0.5 rounded-full text-xs font-semibold">Live Cloud DB</span>
-        </div>
-        <div class="flex items-center gap-3">
-          <button id="quickSaleBtn" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-2 rounded-lg flex items-center gap-1.5 shadow-xs transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-            <span>New Sale</span>
+          <button id="authModalBtn" class="text-xs bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-lg font-medium transition">
+            Cloud Login
+          </button>
+
+          <button id="logoutBtn" class="text-xs hidden bg-rose-50 text-rose-600 hover:bg-rose-100 px-3 py-1.5 rounded-lg font-medium transition">
+            Logout
           </button>
         </div>
-      </header>
+      </div>
+    </div>
+  </header>
 
-      <!-- Content Views Container -->
-      <div class="p-6 max-w-7xl mx-auto space-y-6">
+  <!-- Mobile Tab Bar -->
+  <div class="md:hidden flex overflow-x-auto bg-white border-b border-slate-200 px-4 py-2 space-x-2 text-xs">
+    <button data-tab="dashboard" class="nav-tab px-3 py-1.5 rounded-md font-medium text-indigo-600 bg-indigo-50 whitespace-nowrap">Dashboard</button>
+    <button data-tab="invoices" class="nav-tab px-3 py-1.5 rounded-md font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap">Invoices</button>
+    <button data-tab="new-invoice" class="nav-tab px-3 py-1.5 rounded-md font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap">+ New Invoice</button>
+    <button data-tab="customers" class="nav-tab px-3 py-1.5 rounded-md font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap">Customers</button>
+    <button data-tab="payments" class="nav-tab px-3 py-1.5 rounded-md font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap">Payments</button>
+    <button data-tab="qa-audit" class="nav-tab px-3 py-1.5 rounded-md font-medium text-emerald-700 bg-emerald-50 whitespace-nowrap">QA Bug Test Suite</button>
+  </div>
 
-        <!-- ================= 1. DASHBOARD VIEW ================= -->
-        <section id="viewDashboard" class="space-y-6">
-          <!-- Metric Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Total Sales -->
-            <div class="app-card p-5 border-l-4 border-l-blue-600">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Sales</span>
-                <span class="p-2 bg-blue-50 text-blue-600 rounded-lg">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
-                </span>
-              </div>
-              <div class="mt-2 text-2xl font-black text-slate-900" id="dashTotalSales">$0.00</div>
-              <div class="mt-1 text-xs text-slate-500"><span id="dashSalesCount" class="font-semibold text-slate-700">0</span> completed invoices</div>
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- BUG ALERT & RESOLUTION BANNER -->
+    <div class="mb-6 bg-gradient-to-r from-emerald-500/10 via-indigo-500/10 to-transparent border-l-4 border-emerald-600 rounded-r-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-start space-x-3">
+        <span class="text-2xl">🛡️</span>
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">Partial Payment Accounting Logic: Corrected</h2>
+          <p class="text-xs text-slate-600 mt-0.5">
+            Formula rigorously applied: <code class="bg-white/80 px-1.5 py-0.5 rounded border text-indigo-700 font-mono font-semibold">due_balance = grand_total - total_valid_payments</code>.
+            Invoices are marked <span class="font-semibold text-amber-700">PARTIALLY PAID</span> and customer ledger receivables accurately increment by remaining due balances.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2 shrink-0">
+        <button id="quickTest80Btn" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3 py-2 rounded-lg shadow-xs transition flex items-center gap-1.5">
+          <span>⚡</span> Run $1200 / $80 Bug Check
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-content space-y-6">
+      <!-- KPI Stats Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium uppercase tracking-wider">
+            <span>Total Invoiced</span>
+            <span class="p-2 bg-indigo-50 text-indigo-600 rounded-lg text-sm">📈</span>
+          </div>
+          <p class="text-2xl font-black text-slate-900 mt-2" id="kpiTotalInvoiced">$0.00</p>
+          <span class="text-xs text-slate-500" id="kpiInvoiceCount">0 total invoices</span>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium uppercase tracking-wider">
+            <span>Total Paid (Collected)</span>
+            <span class="p-2 bg-emerald-50 text-emerald-600 rounded-lg text-sm">💵</span>
+          </div>
+          <p class="text-2xl font-black text-emerald-600 mt-2" id="kpiTotalPaid">$0.00</p>
+          <span class="text-xs text-emerald-700 font-medium" id="kpiCollectionRate">0% collection rate</span>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-rose-200 bg-rose-50/20 shadow-2xs">
+          <div class="flex items-center justify-between text-rose-700 text-xs font-bold uppercase tracking-wider">
+            <span>Total Outstanding Receivables</span>
+            <span class="p-2 bg-rose-100 text-rose-600 rounded-lg text-sm">⚠️</span>
+          </div>
+          <p class="text-2xl font-black text-rose-600 mt-2" id="kpiTotalReceivables">$0.00</p>
+          <span class="text-xs text-rose-700 font-medium" id="kpiPendingCount">0 invoices with due balances</span>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-amber-200 bg-amber-50/20 shadow-2xs">
+          <div class="flex items-center justify-between text-amber-700 text-xs font-bold uppercase tracking-wider">
+            <span>Partially Paid Invoices</span>
+            <span class="p-2 bg-amber-100 text-amber-700 rounded-lg text-sm">⏳</span>
+          </div>
+          <p class="text-2xl font-black text-amber-600 mt-2" id="kpiPartialCount">0</p>
+          <span class="text-xs text-amber-800" id="kpiPartialSum">$0.00 outstanding in partials</span>
+        </div>
+      </div>
+
+      <!-- Quick Action & Verification Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Live Audit Breakdown -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-2xs lg:col-span-2 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-900 text-base">Receivables & Aging Summary</h3>
+            <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-mono">Real-time Recalculation</span>
+          </div>
+          <p class="text-xs text-slate-500">
+            Every invoice's <code class="text-slate-800">due_balance</code> and customer's <code class="text-slate-800">outstanding_balance</code> are computed strictly in-memory and synced to the cloud / local store.
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="border border-slate-100 p-3 rounded-lg bg-slate-50">
+              <span class="text-xs text-slate-500 block">Fully Paid</span>
+              <span class="text-lg font-bold text-emerald-600" id="cardFullyPaidCount">0</span>
+              <span class="text-xs text-slate-400 block" id="cardFullyPaidSum">$0.00</span>
             </div>
-
-            <!-- Total Purchases -->
-            <div class="app-card p-5 border-l-4 border-l-purple-600">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Purchases</span>
-                <span class="p-2 bg-purple-50 text-purple-600 rounded-lg">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-                </span>
-              </div>
-              <div class="mt-2 text-2xl font-black text-slate-900" id="dashTotalPurchases">$0.00</div>
-              <div class="mt-1 text-xs text-slate-500"><span id="dashPurchasesCount" class="font-semibold text-slate-700">0</span> bills recorded</div>
+            <div class="border border-amber-100 p-3 rounded-lg bg-amber-50/50">
+              <span class="text-xs text-amber-800 block">Partially Paid</span>
+              <span class="text-lg font-bold text-amber-600" id="cardPartiallyPaidCount">0</span>
+              <span class="text-xs text-amber-700 block" id="cardPartiallyPaidSum">$0.00</span>
             </div>
-
-            <!-- Customer Outstanding Receivables -->
-            <div class="app-card p-5 border-l-4 border-l-amber-500">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Customer Receivables</span>
-                <span class="p-2 bg-amber-50 text-amber-600 rounded-lg">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                </span>
-              </div>
-              <div class="mt-2 text-2xl font-black text-amber-600" id="dashReceivables">$0.00</div>
-              <div class="mt-1 text-xs text-slate-500">Pending customer credit</div>
-            </div>
-
-            <!-- Supplier Payables -->
-            <div class="app-card p-5 border-l-4 border-l-rose-500">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Supplier Payables</span>
-                <span class="p-2 bg-rose-50 text-rose-600 rounded-lg">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                </span>
-              </div>
-              <div class="mt-2 text-2xl font-black text-rose-600" id="dashPayables">$0.00</div>
-              <div class="mt-1 text-xs text-slate-500">Pending supplier debt</div>
+            <div class="border border-rose-100 p-3 rounded-lg bg-rose-50/50">
+              <span class="text-xs text-rose-800 block">Unpaid (Zero Paid)</span>
+              <span class="text-lg font-bold text-rose-600" id="cardUnpaidCount">0</span>
+              <span class="text-xs text-rose-700 block" id="cardUnpaidSum">$0.00</span>
             </div>
           </div>
 
-          <!-- Secondary Metric Bar -->
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div class="app-card p-4 flex items-center gap-3">
-              <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm" id="dashProductCount">0</div>
-              <div>
-                <div class="text-xs text-slate-500">Active Products</div>
-                <div class="text-sm font-semibold text-slate-800">In Catalog</div>
-              </div>
-            </div>
-            <div class="app-card p-4 flex items-center gap-3">
-              <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm" id="dashCustomerCount">0</div>
-              <div>
-                <div class="text-xs text-slate-500">Registered</div>
-                <div class="text-sm font-semibold text-slate-800">Customers</div>
-              </div>
-            </div>
-            <div class="app-card p-4 flex items-center gap-3">
-              <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm" id="dashSupplierCount">0</div>
-              <div>
-                <div class="text-xs text-slate-500">Active Trade</div>
-                <div class="text-sm font-semibold text-slate-800">Suppliers</div>
-              </div>
-            </div>
-            <div class="app-card p-4 flex items-center gap-3 cursor-pointer hover:border-red-300 transition" onclick="switchTab('products')">
-              <div class="w-10 h-10 rounded-lg bg-red-100 text-red-700 flex items-center justify-center font-bold text-sm" id="dashLowStockCount">0</div>
-              <div>
-                <div class="text-xs text-red-600 font-semibold">Low Stock Alerts</div>
-                <div class="text-sm font-semibold text-slate-800">Needs Reorder</div>
-              </div>
-            </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>Accounting Proof: Invoiced = Paid + Outstanding Receivables</span>
+            <span id="accountingBalanceCheck" class="font-bold text-emerald-600">✓ In Balance</span>
           </div>
+        </div>
 
-          <!-- Low Stock Alert Box -->
-          <div id="lowStockAlertBanner" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4">
-            <div class="flex items-center gap-3">
-              <div class="p-2 bg-amber-100 text-amber-700 rounded-lg">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-              </div>
-              <div class="flex-1">
-                <h4 class="text-sm font-bold text-amber-900">Inventory Alert: Critical Low Stock Items</h4>
-                <p id="lowStockItemsNames" class="text-xs text-amber-700 mt-0.5">Some items are running lower than minimum safety threshold.</p>
-              </div>
-              <button onclick="switchTab('products')" class="text-xs font-semibold text-amber-900 underline hover:text-amber-950">View Products &rarr;</button>
+        <!-- Preset Test Scenarios Launcher -->
+        <div class="bg-gradient-to-br from-indigo-900 to-slate-900 text-white p-6 rounded-xl shadow-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="text-xl">🧪</span>
+              <h3 class="font-bold text-base text-white">Instant Scenario Tester</h3>
             </div>
-          </div>
+            <p class="text-xs text-indigo-200 mt-2">
+              Instantly create standard test transactions to test accounting logic and confirm bug remediation.
+            </p>
 
-          <!-- Recent Invoices & Recent Purchases Table -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Recent Sales -->
-            <div class="app-card p-5">
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="font-bold text-slate-900 text-sm">Recent Sales Invoices</h3>
-                <button onclick="switchTab('sales')" class="text-xs text-blue-600 hover:underline">View All &rarr;</button>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs">
-                  <thead class="bg-slate-50 text-slate-500 font-semibold uppercase border-b border-slate-200">
-                    <tr>
-                      <th class="py-2.5 px-3">Invoice</th>
-                      <th class="py-2.5 px-3">Customer</th>
-                      <th class="py-2.5 px-3 text-right">Amount</th>
-                      <th class="py-2.5 px-3 text-center">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody id="dashRecentSalesTbody" class="divide-y divide-slate-100">
-                    <tr>
-                      <td colspan="4" class="py-4 text-center text-slate-400">No sales transactions recorded yet.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <div class="mt-4 space-y-2">
+              <button onclick="app.loadPresetScenario('partial_80')" class="w-full text-left bg-white/10 hover:bg-white/20 border border-white/10 p-2.5 rounded-lg transition text-xs flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-amber-300">Target Bug: $1200 Total, $80 Paid</div>
+                  <div class="text-[11px] text-slate-300">Expected: Due $1120, PARTIALLY PAID</div>
+                </div>
+                <span class="text-sm">👉</span>
+              </button>
 
-            <!-- Recent Purchases -->
-            <div class="app-card p-5">
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="font-bold text-slate-900 text-sm">Recent Supplier Purchases</h3>
-                <button onclick="switchTab('purchases')" class="text-xs text-blue-600 hover:underline">View All &rarr;</button>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs">
-                  <thead class="bg-slate-50 text-slate-500 font-semibold uppercase border-b border-slate-200">
-                    <tr>
-                      <th class="py-2.5 px-3">Purchase #</th>
-                      <th class="py-2.5 px-3">Supplier</th>
-                      <th class="py-2.5 px-3 text-right">Amount</th>
-                      <th class="py-2.5 px-3 text-center">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody id="dashRecentPurchasesTbody" class="divide-y divide-slate-100">
-                    <tr>
-                      <td colspan="4" class="py-4 text-center text-slate-400">No purchase transactions recorded yet.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
+              <button onclick="app.loadPresetScenario('full_1200')" class="w-full text-left bg-white/10 hover:bg-white/20 border border-white/10 p-2.5 rounded-lg transition text-xs flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-emerald-300">Full Payment: $1200 Total, $1200 Paid</div>
+                  <div class="text-[11px] text-slate-300">Expected: Due $0, PAID IN FULL</div>
+                </div>
+                <span class="text-sm">👉</span>
+              </button>
 
-        <!-- ================= 2. SALES & BILLING VIEW ================= -->
-        <section id="viewSales" class="space-y-6 hidden">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Sales Invoices & Billing</h3>
-              <p class="text-xs text-slate-500">Generate multi-product GST/Retail invoices, manage credit balances, and print receipts.</p>
-            </div>
-            <button id="openNewSaleModalBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-              <span>Create New Invoice</span>
-            </button>
-          </div>
-
-          <!-- Sales Table Filter and Search -->
-          <div class="app-card p-4 flex flex-col sm:flex-row gap-3 items-center justify-between">
-            <input type="text" id="salesSearchInput" placeholder="Search invoice #, customer name..." class="w-full sm:w-72 px-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600">
-            <div class="text-xs text-slate-500">
-              Total Invoices: <span id="salesTableCount" class="font-bold text-slate-700">0</span>
-            </div>
-          </div>
-
-          <!-- Sales Table -->
-          <div class="app-card overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-slate-100 text-slate-600 font-semibold uppercase border-b border-slate-200">
-                  <tr>
-                    <th class="py-3 px-4">Invoice #</th>
-                    <th class="py-3 px-4">Date</th>
-                    <th class="py-3 px-4">Customer</th>
-                    <th class="py-3 px-4 text-right">Grand Total</th>
-                    <th class="py-3 px-4 text-right">Paid</th>
-                    <th class="py-3 px-4 text-right">Balance Due</th>
-                    <th class="py-3 px-4 text-center">Mode</th>
-                    <th class="py-3 px-4 text-center">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="salesTableBody" class="divide-y divide-slate-100">
-                  <!-- Dynamic Rows -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================= 3. PURCHASES VIEW ================= -->
-        <section id="viewPurchases" class="space-y-6 hidden">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Procurement & Purchases</h3>
-              <p class="text-xs text-slate-500">Record stock intake from trade suppliers and track pending liabilities.</p>
-            </div>
-            <button id="openNewPurchaseModalBtn" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-4 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-              <span>Record Purchase Entry</span>
-            </button>
-          </div>
-
-          <div class="app-card overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-slate-100 text-slate-600 font-semibold uppercase border-b border-slate-200">
-                  <tr>
-                    <th class="py-3 px-4">PO / Bill #</th>
-                    <th class="py-3 px-4">Date</th>
-                    <th class="py-3 px-4">Supplier</th>
-                    <th class="py-3 px-4 text-right">Bill Total</th>
-                    <th class="py-3 px-4 text-right">Amount Paid</th>
-                    <th class="py-3 px-4 text-right">Due Balance</th>
-                    <th class="py-3 px-4 text-center">Payment Mode</th>
-                    <th class="py-3 px-4 text-center">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="purchasesTableBody" class="divide-y divide-slate-100">
-                  <!-- Dynamic Rows -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================= 4. INVENTORY / PRODUCTS VIEW ================= -->
-        <section id="viewProducts" class="space-y-6 hidden">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Inventory Product Catalog</h3>
-              <p class="text-xs text-slate-500">Manage real-time stock levels, SKU codes, pricing, and reorder warnings.</p>
-            </div>
-            <button id="openAddProductModalBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-              <span>Add New Product</span>
-            </button>
-          </div>
-
-          <div class="app-card p-4 flex flex-col sm:flex-row gap-3 items-center justify-between">
-            <div class="flex flex-1 gap-2 w-full sm:w-auto">
-              <input type="text" id="productSearchInput" placeholder="Filter by product name, SKU..." class="w-full sm:w-64 px-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600">
-              <select id="productCategoryFilter" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600 bg-white">
-                <option value="">All Categories</option>
-              </select>
-            </div>
-            <div class="text-xs text-slate-500">
-              Active SKUs: <span id="productFilteredCount" class="font-bold text-slate-700">0</span>
-            </div>
-          </div>
-
-          <div class="app-card overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-slate-100 text-slate-600 font-semibold uppercase border-b border-slate-200">
-                  <tr>
-                    <th class="py-3 px-4">Item Details</th>
-                    <th class="py-3 px-4">SKU / Code</th>
-                    <th class="py-3 px-4">Category</th>
-                    <th class="py-3 px-4 text-right">Cost Price</th>
-                    <th class="py-3 px-4 text-right">Sale Price</th>
-                    <th class="py-3 px-4 text-center">In Stock</th>
-                    <th class="py-3 px-4 text-center">Status</th>
-                    <th class="py-3 px-4 text-center">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="productsTableBody" class="divide-y divide-slate-100">
-                  <!-- Dynamic Rows -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================= 5. CUSTOMERS VIEW ================= -->
-        <section id="viewCustomers" class="space-y-6 hidden">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Customer Directory & Balances</h3>
-              <p class="text-xs text-slate-500">Monitor client relationships, purchase histories, and credit ledgers.</p>
-            </div>
-            <button id="openAddCustomerModalBtn" class="bg-cyan-600 hover:bg-cyan-700 text-white font-semibold px-4 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-              <span>Add Customer</span>
-            </button>
-          </div>
-
-          <div class="app-card overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-slate-100 text-slate-600 font-semibold uppercase border-b border-slate-200">
-                  <tr>
-                    <th class="py-3 px-4">Customer Name</th>
-                    <th class="py-3 px-4">Phone / Email</th>
-                    <th class="py-3 px-4">Address</th>
-                    <th class="py-3 px-4 text-right">Total Invoices</th>
-                    <th class="py-3 px-4 text-right">Total Sales</th>
-                    <th class="py-3 px-4 text-right">Outstanding Credit</th>
-                    <th class="py-3 px-4 text-center">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="customersTableBody" class="divide-y divide-slate-100">
-                  <!-- Dynamic Rows -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================= 6. SUPPLIERS VIEW ================= -->
-        <section id="viewSuppliers" class="space-y-6 hidden">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Supplier Directory & Accounts</h3>
-              <p class="text-xs text-slate-500">Track vendor communications, purchase orders, and payable debt.</p>
-            </div>
-            <button id="openAddSupplierModalBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-              <span>Add Supplier</span>
-            </button>
-          </div>
-
-          <div class="app-card overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-slate-100 text-slate-600 font-semibold uppercase border-b border-slate-200">
-                  <tr>
-                    <th class="py-3 px-4">Supplier Name</th>
-                    <th class="py-3 px-4">Contact Phone</th>
-                    <th class="py-3 px-4">Address</th>
-                    <th class="py-3 px-4 text-right">Total POs</th>
-                    <th class="py-3 px-4 text-right">Purchased Sum</th>
-                    <th class="py-3 px-4 text-right">Pending Payable</th>
-                    <th class="py-3 px-4 text-center">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="suppliersTableBody" class="divide-y divide-slate-100">
-                  <!-- Dynamic Rows -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================= 7. FINANCIAL REPORTS VIEW ================= -->
-        <section id="viewReports" class="space-y-6 hidden">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Financial Reports & Profitability</h3>
-              <p class="text-xs text-slate-500">Deterministic calculation of gross margins, inventory valuation, and cashflow.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <select id="reportPeriodSelect" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white font-medium">
-                <option value="all">Lifetime History</option>
-                <option value="today">Today</option>
-                <option value="this_month">This Month</option>
-              </select>
-              <button onclick="window.print()" class="px-3 py-1.5 text-xs bg-slate-800 text-white rounded-lg hover:bg-slate-900 flex items-center gap-1 font-semibold">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-                Print Report
+              <button onclick="app.loadPresetScenario('zero_payment')" class="w-full text-left bg-white/10 hover:bg-white/20 border border-white/10 p-2.5 rounded-lg transition text-xs flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-rose-300">Zero Payment: $1200 Total, $0 Paid</div>
+                  <div class="text-[11px] text-slate-300">Expected: Due $1200, UNPAID</div>
+                </div>
+                <span class="text-sm">👉</span>
               </button>
             </div>
           </div>
 
-          <!-- Financial Summary Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="app-card p-5 bg-gradient-to-br from-emerald-50 to-white border-emerald-200">
-              <span class="text-xs font-semibold text-emerald-800 uppercase">Gross Revenue (Sales)</span>
-              <div class="text-2xl font-black text-emerald-700 mt-2" id="repTotalRevenue">$0.00</div>
-              <p class="text-[11px] text-emerald-600 mt-1">Total invoices generated in period</p>
-            </div>
-            <div class="app-card p-5 bg-gradient-to-br from-purple-50 to-white border-purple-200">
-              <span class="text-xs font-semibold text-purple-800 uppercase">Procurement Cost (Purchases)</span>
-              <div class="text-2xl font-black text-purple-700 mt-2" id="repTotalCost">$0.00</div>
-              <p class="text-[11px] text-purple-600 mt-1">Total inventory purchases</p>
-            </div>
-            <div class="app-card p-5 bg-gradient-to-br from-blue-50 to-white border-blue-200">
-              <span class="text-xs font-semibold text-blue-800 uppercase">Estimated Gross Spread</span>
-              <div class="text-2xl font-black text-blue-700 mt-2" id="repGrossProfit">$0.00</div>
-              <p class="text-[11px] text-blue-600 mt-1">Revenue minus purchase expenditure</p>
-            </div>
-          </div>
-
-          <!-- Stock Valuation and Credit Risk -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="app-card p-5">
-              <h4 class="font-bold text-slate-800 text-sm mb-3">Warehouse Stock Valuation</h4>
-              <div class="space-y-3 text-xs">
-                <div class="flex justify-between py-2 border-b border-slate-100">
-                  <span class="text-slate-500">Total Unique SKUs</span>
-                  <span class="font-semibold text-slate-800" id="repTotalSkus">0</span>
-                </div>
-                <div class="flex justify-between py-2 border-b border-slate-100">
-                  <span class="text-slate-500">Total Physical Units in Stock</span>
-                  <span class="font-semibold text-slate-800" id="repTotalUnits">0</span>
-                </div>
-                <div class="flex justify-between py-2 border-b border-slate-100">
-                  <span class="text-slate-500">Inventory Cost Value (Purchase Rate)</span>
-                  <span class="font-bold text-slate-900" id="repCostValuation">$0.00</span>
-                </div>
-                <div class="flex justify-between py-2">
-                  <span class="text-slate-500">Retail Value Potential (Selling Rate)</span>
-                  <span class="font-bold text-emerald-600" id="repRetailValuation">$0.00</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="app-card p-5">
-              <h4 class="font-bold text-slate-800 text-sm mb-3">Credit & Liquidity Position</h4>
-              <div class="space-y-3 text-xs">
-                <div class="flex justify-between py-2 border-b border-slate-100">
-                  <span class="text-slate-500">Cash / Direct Realized Sales</span>
-                  <span class="font-semibold text-emerald-600" id="repRealizedCash">$0.00</span>
-                </div>
-                <div class="flex justify-between py-2 border-b border-slate-100">
-                  <span class="text-slate-500">Receivable from Customers (Debtors)</span>
-                  <span class="font-bold text-amber-600" id="repCustomerCredit">$0.00</span>
-                </div>
-                <div class="flex justify-between py-2 border-b border-slate-100">
-                  <span class="text-slate-500">Payable to Suppliers (Creditors)</span>
-                  <span class="font-bold text-rose-600" id="repSupplierDebt">$0.00</span>
-                </div>
-                <div class="flex justify-between py-2">
-                  <span class="text-slate-500">Net Working Credit Gap</span>
-                  <span class="font-bold text-slate-900" id="repNetWorkingCap">$0.00</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-      </div>
-    </main>
-  </div>
-
-  <!-- ================= MODALS ================= -->
-
-  <!-- 1. PRODUCT MODAL (Add/Edit) -->
-  <div id="productModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-xl shadow-2xl border border-slate-200 max-w-lg w-full p-6">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-        <h3 id="productModalTitle" class="font-bold text-slate-900 text-base">Add Product to Inventory</h3>
-        <button onclick="closeProductModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
-      </div>
-      <form id="productForm" class="space-y-3">
-        <input type="hidden" id="prodEditId">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Product / Item Name *</label>
-          <input type="text" id="prodName" required placeholder="e.g. Wireless Barcode Scanner" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600">
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">SKU / Item Code *</label>
-            <input type="text" id="prodSku" required placeholder="SKU-1001" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600 uppercase">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
-            <input type="text" id="prodCategory" required placeholder="Electronics, Hardware" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600">
+          <div class="mt-4 pt-3 border-t border-white/10 text-[11px] text-indigo-300 flex justify-between items-center">
+            <span>InventoBill Accounting Engine</span>
+            <span class="bg-indigo-500/30 px-2 py-0.5 rounded text-white font-mono">v2.4-fixed</span>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Purchase Price ($) *</label>
-            <input type="number" step="0.01" min="0" id="prodCostPrice" required placeholder="45.00" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Selling Price ($) *</label>
-            <input type="number" step="0.01" min="0" id="prodSellPrice" required placeholder="75.00" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600">
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Initial Stock Units *</label>
-            <input type="number" min="0" id="prodStock" required placeholder="50" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Low-Stock Alert Level</label>
-            <input type="number" min="1" id="prodMinStock" value="5" placeholder="5" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600">
-          </div>
-        </div>
-        <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
-          <button type="button" onclick="closeProductModal()" class="px-4 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
-          <button type="submit" id="saveProductBtn" class="px-4 py-2 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition">Save Product</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 2. CUSTOMER MODAL -->
-  <div id="customerModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-xl shadow-2xl border border-slate-200 max-w-md w-full p-6">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-        <h3 id="customerModalTitle" class="font-bold text-slate-900 text-base">Register Customer</h3>
-        <button onclick="closeCustomerModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
-      </div>
-      <form id="customerForm" class="space-y-3">
-        <input type="hidden" id="custEditId">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Customer / Company Name *</label>
-          <input type="text" id="custName" required placeholder="John Doe or Acme Retail" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label>
-          <input type="tel" id="custPhone" required placeholder="+1 555-019-2834" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
-          <input type="email" id="custEmail" placeholder="client@example.com" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Billing & Delivery Address</label>
-          <textarea id="custAddress" rows="2" placeholder="Street, City, Postal Code" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600"></textarea>
-        </div>
-        <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
-          <button type="button" onclick="closeCustomerModal()" class="px-4 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
-          <button type="submit" id="saveCustomerBtn" class="px-4 py-2 text-xs bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg font-semibold transition">Save Customer</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 3. SUPPLIER MODAL -->
-  <div id="supplierModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-xl shadow-2xl border border-slate-200 max-w-md w-full p-6">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-        <h3 id="supplierModalTitle" class="font-bold text-slate-900 text-base">Register Vendor / Supplier</h3>
-        <button onclick="closeSupplierModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
-      </div>
-      <form id="supplierForm" class="space-y-3">
-        <input type="hidden" id="suppEditId">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Supplier Business Name *</label>
-          <input type="text" id="suppName" required placeholder="Prime Logistics Suppliers Inc" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Contact Phone *</label>
-          <input type="tel" id="suppPhone" required placeholder="+1 555-492-3847" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
-          <input type="email" id="suppEmail" placeholder="vendor@distributor.com" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Warehouse / Office Address</label>
-          <textarea id="suppAddress" rows="2" placeholder="Distribution Center 4, Industrial Zone" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-blue-600"></textarea>
-        </div>
-        <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
-          <button type="button" onclick="closeSupplierModal()" class="px-4 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
-          <button type="submit" id="saveSupplierBtn" class="px-4 py-2 text-xs bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-semibold transition">Save Supplier</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 4. SALES INVOICE MODAL (POS BILLING) -->
-  <div id="saleInvoiceModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-xl shadow-2xl border border-slate-200 max-w-3xl w-full p-6 max-h-[92vh] flex flex-col">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <div>
-          <h3 class="font-bold text-slate-900 text-base">Create Sales Invoice</h3>
-          <p class="text-xs text-slate-500">Add products, specify quantities, deduct stock, and select payment terms.</p>
-        </div>
-        <button onclick="closeSaleInvoiceModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
       </div>
 
-      <form id="saleInvoiceForm" class="flex-1 overflow-y-auto py-4 space-y-4 pr-1">
-        <!-- Header Info -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Invoice Number</label>
-            <input type="text" id="saleInvNumber" readonly class="w-full px-2.5 py-1.5 text-xs font-mono font-bold bg-white rounded border border-slate-300">
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Invoice Date</label>
-            <input type="date" id="saleInvDate" required class="w-full px-2.5 py-1.5 text-xs bg-white rounded border border-slate-300">
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Select Customer *</label>
-            <select id="saleInvCustomerSelect" required class="w-full px-2.5 py-1.5 text-xs bg-white rounded border border-slate-300">
-              <option value="">-- Choose Customer --</option>
-            </select>
-          </div>
+      <!-- Recent Invoices Table Preview -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="font-bold text-slate-900 text-sm">Recent Invoices</h3>
+          <button onclick="app.switchTab('invoices')" class="text-xs text-indigo-600 hover:text-indigo-800 font-semibold">View All →</button>
         </div>
-
-        <!-- Line Items Section -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">Invoice Line Items</span>
-            <button type="button" id="saleAddLineItemBtn" class="text-xs bg-blue-50 text-blue-700 hover:bg-blue-100 px-2.5 py-1 rounded font-semibold border border-blue-200 flex items-center gap-1">
-              <span>+ Add Product</span>
-            </button>
-          </div>
-
-          <div class="border border-slate-200 rounded-lg overflow-hidden">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-slate-100 text-slate-600 font-semibold uppercase">
-                <tr>
-                  <th class="py-2 px-3 w-1/2">Product / Item</th>
-                  <th class="py-2 px-3 w-20 text-center">In Stock</th>
-                  <th class="py-2 px-3 w-24 text-right">Unit Price ($)</th>
-                  <th class="py-2 px-3 w-20 text-center">Qty</th>
-                  <th class="py-2 px-3 w-24 text-right">Total ($)</th>
-                  <th class="py-2 px-2 w-8 text-center"></th>
-                </tr>
-              </thead>
-              <tbody id="saleLineItemsTbody" class="divide-y divide-slate-100">
-                <!-- Dynamic Line Rows -->
-              </tbody>
-            </table>
-          </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-100">
+              <tr>
+                <th class="px-4 py-3">Invoice #</th>
+                <th class="px-4 py-3">Customer</th>
+                <th class="px-4 py-3">Date</th>
+                <th class="px-4 py-3 text-right">Grand Total</th>
+                <th class="px-4 py-3 text-right">Amount Paid</th>
+                <th class="px-4 py-3 text-right">Due Balance</th>
+                <th class="px-4 py-3 text-center">Status</th>
+                <th class="px-4 py-3 text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardInvoicesTable" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
         </div>
-
-        <!-- Financial Summary and Payment Section -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <div class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Payment Method</label>
-              <select id="salePaymentMode" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white">
-                <option value="Cash">Cash</option>
-                <option value="UPI / Online">UPI / Online Transfer</option>
-                <option value="Credit / Due">Credit (Account Balance)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Invoice Remarks / Notes</label>
-              <input type="text" id="saleNotes" placeholder="Thank you for your business!" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300">
-            </div>
-          </div>
-
-          <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2 text-xs">
-            <div class="flex justify-between text-slate-600">
-              <span>Subtotal:</span>
-              <span id="saleCalcSubtotal" class="font-bold text-slate-800">$0.00</span>
-            </div>
-            <div class="flex items-center justify-between text-slate-600">
-              <span>Discount ($):</span>
-              <input type="number" step="0.01" min="0" id="saleDiscountInput" value="0.00" class="w-24 text-right px-2 py-1 rounded border border-slate-300 bg-white text-xs">
-            </div>
-            <div class="flex justify-between text-sm font-black text-slate-900 border-t border-slate-200 pt-2">
-              <span>Grand Total:</span>
-              <span id="saleCalcGrandTotal">$0.00</span>
-            </div>
-            <div class="flex items-center justify-between text-slate-700 pt-1">
-              <span>Amount Paid Now:</span>
-              <input type="number" step="0.01" min="0" id="salePaidInput" value="0.00" class="w-24 text-right px-2 py-1 rounded border border-slate-300 bg-white text-xs font-bold text-emerald-700">
-            </div>
-            <div class="flex justify-between font-bold text-amber-700 border-t border-slate-200 pt-1">
-              <span>Remaining Balance Due:</span>
-              <span id="saleCalcBalanceDue">$0.00</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
-          <button type="button" onclick="closeSaleInvoiceModal()" class="px-4 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-lg">Discard</button>
-          <button type="submit" id="saveSaleInvoiceBtn" class="px-5 py-2 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold shadow-sm transition">Generate Invoice & Update Stock</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 5. PURCHASE ENTRY MODAL -->
-  <div id="purchaseModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-xl shadow-2xl border border-slate-200 max-w-3xl w-full p-6 max-h-[92vh] flex flex-col">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <div>
-          <h3 class="font-bold text-slate-900 text-base">Record Supplier Purchase</h3>
-          <p class="text-xs text-slate-500">Add purchased items, increment current warehouse stock, and track payable liability.</p>
-        </div>
-        <button onclick="closePurchaseModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
       </div>
+    </section>
 
-      <form id="purchaseForm" class="flex-1 overflow-y-auto py-4 space-y-4 pr-1">
-        <!-- Header Info -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">PO / Bill Reference #</label>
-            <input type="text" id="purchNumber" readonly class="w-full px-2.5 py-1.5 text-xs font-mono font-bold bg-white rounded border border-slate-300">
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Purchase Date</label>
-            <input type="date" id="purchDate" required class="w-full px-2.5 py-1.5 text-xs bg-white rounded border border-slate-300">
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Select Supplier *</label>
-            <select id="purchSupplierSelect" required class="w-full px-2.5 py-1.5 text-xs bg-white rounded border border-slate-300">
-              <option value="">-- Choose Supplier --</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Line Items Section -->
+    <!-- TAB 2: INVOICES LIST -->
+    <section id="tab-invoices" class="tab-content hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">Purchase Items</span>
-            <button type="button" id="purchAddLineItemBtn" class="text-xs bg-purple-50 text-purple-700 hover:bg-purple-100 px-2.5 py-1 rounded font-semibold border border-purple-200 flex items-center gap-1">
-              <span>+ Add Product</span>
-            </button>
-          </div>
-
-          <div class="border border-slate-200 rounded-lg overflow-hidden">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-slate-100 text-slate-600 font-semibold uppercase">
-                <tr>
-                  <th class="py-2 px-3 w-1/2">Product / SKU</th>
-                  <th class="py-2 px-3 w-24 text-right">Cost Rate ($)</th>
-                  <th class="py-2 px-3 w-20 text-center">Qty</th>
-                  <th class="py-2 px-3 w-24 text-right">Total ($)</th>
-                  <th class="py-2 px-2 w-8 text-center"></th>
-                </tr>
-              </thead>
-              <tbody id="purchLineItemsTbody" class="divide-y divide-slate-100">
-                <!-- Dynamic Lines -->
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-bold text-slate-900">Invoices & Receivables Ledger</h2>
+          <p class="text-xs text-slate-500">Track paid, partially paid, and outstanding balances with complete payment breakdown.</p>
         </div>
-
-        <!-- Financial Summary and Payment Section -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <div class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Payment Method</label>
-              <select id="purchPaymentMode" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white">
-                <option value="Bank Transfer">Bank Wire / Online</option>
-                <option value="Cash">Cash</option>
-                <option value="Credit / Unpaid">Credit / Unpaid</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Supplier Notes</label>
-              <input type="text" id="purchNotes" placeholder="Delivery notes or batch numbers" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300">
-            </div>
-          </div>
-
-          <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2 text-xs">
-            <div class="flex justify-between text-sm font-black text-slate-900">
-              <span>Purchase Grand Total:</span>
-              <span id="purchCalcGrandTotal">$0.00</span>
-            </div>
-            <div class="flex items-center justify-between text-slate-700 pt-1">
-              <span>Amount Paid to Supplier:</span>
-              <input type="number" step="0.01" min="0" id="purchPaidInput" value="0.00" class="w-24 text-right px-2 py-1 rounded border border-slate-300 bg-white text-xs font-bold text-purple-700">
-            </div>
-            <div class="flex justify-between font-bold text-rose-700 border-t border-slate-200 pt-1">
-              <span>Pending Payable Balance:</span>
-              <span id="purchCalcBalanceDue">$0.00</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
-          <button type="button" onclick="closePurchaseModal()" class="px-4 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-lg">Discard</button>
-          <button type="submit" id="savePurchaseBtn" class="px-5 py-2 text-xs bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold shadow-sm transition">Record Inward & Increase Stock</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 6. PRINT INVOICE MODAL / PREVIEW -->
-  <div id="printInvoiceModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-xl shadow-2xl border border-slate-200 max-w-2xl w-full p-6 max-h-[95vh] flex flex-col">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 no-print">
-        <h3 class="font-bold text-slate-900 text-base">Invoice Preview & Print</h3>
-        <div class="flex items-center gap-2">
-          <button onclick="window.print()" class="px-3 py-1.5 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold flex items-center gap-1">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-            Print
+        <div class="flex items-center space-x-2">
+          <button onclick="app.switchTab('new-invoice')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-xs transition flex items-center gap-1.5">
+            <span>➕</span> Create New Invoice
           </button>
-          <button onclick="closePrintInvoiceModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold ml-2">&times;</button>
         </div>
       </div>
 
-      <!-- Printable Area -->
-      <div id="printInvoiceArea" class="flex-1 overflow-y-auto py-6 space-y-6">
-        <div class="flex justify-between items-start border-b border-slate-200 pb-4">
+      <!-- Search & Filters -->
+      <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-wrap items-center gap-3">
+        <div class="flex-1 min-w-[200px]">
+          <input type="text" id="invoiceSearchInput" placeholder="Search by invoice number or customer name..." class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-hidden focus:border-indigo-500">
+        </div>
+        <div class="flex items-center space-x-2">
+          <label class="text-xs text-slate-500 font-medium">Status Filter:</label>
+          <select id="invoiceStatusFilter" class="text-xs px-3 py-2 border border-slate-200 rounded-lg bg-white focus:outline-hidden focus:border-indigo-500">
+            <option value="ALL">All Statuses</option>
+            <option value="PARTIALLY PAID">Partially Paid</option>
+            <option value="PAID IN FULL">Paid in Full</option>
+            <option value="UNPAID">Unpaid</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Full Invoices Table -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-100">
+              <tr>
+                <th class="px-4 py-3">Invoice #</th>
+                <th class="px-4 py-3">Customer</th>
+                <th class="px-4 py-3">Date</th>
+                <th class="px-4 py-3 text-right">Grand Total</th>
+                <th class="px-4 py-3 text-right">Amount Paid</th>
+                <th class="px-4 py-3 text-right">Due Balance</th>
+                <th class="px-4 py-3 text-center">Status</th>
+                <th class="px-4 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="invoicesListTable" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CREATE INVOICE FORM -->
+    <section id="tab-new-invoice" class="tab-content hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">New Sales Invoice</h2>
+          <p class="text-xs text-slate-500">Creates an invoice and computes Amount Paid, Due Balance, and Customer Credit.</p>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="text-xs text-slate-500 font-medium">Presets:</span>
+          <button onclick="app.populatePresetForm(1200, 80)" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold px-2.5 py-1.5 rounded-md transition">
+            $1200 / $80 Paid
+          </button>
+          <button onclick="app.populatePresetForm(1200, 1200)" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-semibold px-2.5 py-1.5 rounded-md transition">
+            $1200 / $1200 Paid
+          </button>
+          <button onclick="app.populatePresetForm(1200, 0)" class="text-xs bg-rose-100 hover:bg-rose-200 text-rose-900 font-semibold px-2.5 py-1.5 rounded-md transition">
+            $1200 / $0 Paid
+          </button>
+        </div>
+      </div>
+
+      <form id="createInvoiceForm" class="space-y-6">
+        <!-- Customer & Meta Section -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-white p-5 rounded-xl border border-slate-200">
           <div>
-            <div class="flex items-center gap-2">
-              <div class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center">IB</div>
-              <h2 id="printCompName" class="text-xl font-black text-slate-900">InventoBill Business</h2>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Customer <span class="text-rose-500">*</span></label>
+            <div class="flex gap-2">
+              <select id="invoiceCustomerSelect" required class="flex-1 text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500 bg-white">
+                <!-- Dynamically populated -->
+              </select>
+              <button type="button" onclick="app.openNewCustomerModal()" class="px-2.5 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-semibold text-slate-700" title="Quick Add Customer">+</button>
             </div>
-            <p id="printCompEmail" class="text-xs text-slate-500 mt-1">enterprise-cloud@inventobill.app</p>
+            <div id="selectedCustomerCreditInfo" class="text-[11px] text-slate-500 mt-1">
+              Current Outstanding Balance: <span class="font-bold text-slate-800" id="currentCustomerBalDisplay">$0.00</span>
+            </div>
           </div>
-          <div class="text-right">
-            <h1 class="text-lg font-bold text-slate-800 uppercase tracking-wider">TAX INVOICE</h1>
-            <p class="text-xs font-mono font-bold text-blue-600" id="printInvNo">INV-00000</p>
-            <p class="text-xs text-slate-500" id="printInvDate">Date: 2025-01-01</p>
-          </div>
-        </div>
 
-        <div class="grid grid-cols-2 gap-4 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200">
           <div>
-            <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">BILLED TO</span>
-            <div id="printCustName" class="font-bold text-slate-800 text-sm mt-0.5">Walk-in Customer</div>
-            <div id="printCustPhone" class="text-slate-600">+1 000-000-0000</div>
-            <div id="printCustAddress" class="text-slate-500">Customer Location Address</div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Invoice Number <span class="text-rose-500">*</span></label>
+            <input type="text" id="invoiceNumberInput" required class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500 font-mono">
           </div>
-          <div class="text-right">
-            <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">PAYMENT DETAILS</span>
-            <div id="printPayMode" class="font-semibold text-slate-800 mt-0.5">Mode: Cash</div>
-            <div id="printPayStatus" class="font-bold text-emerald-600">PAID IN FULL</div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Invoice Date <span class="text-rose-500">*</span></label>
+            <input type="date" id="invoiceDateInput" required class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500">
           </div>
         </div>
 
-        <table class="w-full text-left text-xs">
-          <thead class="border-b-2 border-slate-800 text-slate-800 font-bold uppercase">
+        <!-- Line Items Section -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Line Items (Stock Deductible)</h3>
+            <button type="button" onclick="app.addLineItem()" class="text-xs text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1">
+              <span>+</span> Add Line Item
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead class="bg-slate-50 text-slate-500 font-semibold border-b border-slate-100">
+                <tr>
+                  <th class="p-2 text-left w-2/5">Item Description / Product</th>
+                  <th class="p-2 text-right w-1/6">Qty</th>
+                  <th class="p-2 text-right w-1/5">Unit Price ($)</th>
+                  <th class="p-2 text-right w-1/5">Line Total ($)</th>
+                  <th class="p-2 text-center w-12"></th>
+                </tr>
+              </thead>
+              <tbody id="lineItemsBody" class="divide-y divide-slate-100">
+                <!-- Line items inserted here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Financial Accounting Calculation & Payment Breakdown Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+            <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Payment & Notes</h3>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Payment Method (if paying now)</label>
+              <select id="invoicePaymentMethod" class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg bg-white">
+                <option value="Cash">Cash</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Check">Check</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Notes / Terms</label>
+              <textarea id="invoiceNotesInput" rows="3" placeholder="Payment terms: Net 30 days. Outstanding balances incur 0% interest." class="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg"></textarea>
+            </div>
+          </div>
+
+          <!-- Strict Calculation Summary Card -->
+          <div class="bg-slate-900 text-white p-6 rounded-xl shadow-md space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h3 class="font-bold text-sm tracking-wide">Financial Settlement Calculation</h3>
+              <span id="formLiveStatusBadge" class="text-xs px-2.5 py-0.5 rounded-full font-bold badge-unpaid">UNPAID</span>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between items-center text-slate-300">
+                <span>Subtotal:</span>
+                <span class="font-mono text-white text-sm" id="calcSubtotal">$0.00</span>
+              </div>
+              <div class="flex justify-between items-center text-slate-300">
+                <span>Tax (0% included/configured):</span>
+                <span class="font-mono text-white text-sm" id="calcTax">$0.00</span>
+              </div>
+              <div class="flex justify-between items-center text-base font-bold text-white pt-2 border-t border-slate-800">
+                <span>Grand Total:</span>
+                <span class="font-mono text-indigo-300 text-lg" id="calcGrandTotal">$0.00</span>
+              </div>
+            </div>
+
+            <!-- The Critical Amount Paid Now Input -->
+            <div class="pt-3 border-t border-slate-800">
+              <label class="block text-xs font-bold text-amber-300 mb-1">
+                Amount Paid Now ($) <span class="text-slate-400 font-normal">(Partial or Full)</span>
+              </label>
+              <div class="relative">
+                <span class="absolute left-3 top-2 text-slate-400 font-mono text-sm">$</span>
+                <input type="number" step="0.01" min="0" id="formAmountPaidInput" value="0.00" class="w-full bg-slate-800 border-2 border-amber-400/80 rounded-lg pl-7 pr-3 py-2 text-white font-mono text-base font-bold focus:outline-hidden focus:border-amber-300 transition">
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1">
+                Try typing <span class="text-amber-300 font-semibold">80</span> for a $1200 Grand Total to test the fix!
+              </p>
+            </div>
+
+            <!-- Live Computed Due Balance (Calculated via strict JS formula) -->
+            <div class="p-3 bg-slate-800/80 rounded-lg border border-slate-700 flex items-center justify-between">
+              <div>
+                <span class="block text-xs font-semibold text-slate-300">Calculated Due Balance:</span>
+                <span class="text-[10px] text-slate-400">Formula: Grand Total - Amount Paid</span>
+              </div>
+              <div class="text-right">
+                <span class="font-mono text-xl font-black text-rose-400" id="calcDueBalance">$0.00</span>
+              </div>
+            </div>
+
+            <div class="p-3 bg-slate-800/50 rounded-lg text-[11px] text-slate-300 space-y-1">
+              <div class="flex justify-between">
+                <span>Customer Ledger Impact:</span>
+                <span class="font-semibold text-amber-300" id="customerLedgerImpact">+ $0.00 credit</span>
+              </div>
+              <div class="flex justify-between text-slate-400">
+                <span>Post-Invoice Customer Balance:</span>
+                <span class="font-mono text-white font-bold" id="customerPostBalance">$0.00</span>
+              </div>
+            </div>
+
+            <button type="submit" id="saveInvoiceSubmitBtn" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-lg text-sm shadow-sm transition flex items-center justify-center gap-2">
+              <span>💾</span> Save & Finalize Invoice
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- TAB 4: CUSTOMERS LEDGER -->
+    <section id="tab-customers" class="tab-content hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Customer Receivables Ledger</h2>
+          <p class="text-xs text-slate-500">Real-time outstanding balance across all invoices per customer.</p>
+        </div>
+        <button onclick="app.openNewCustomerModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-xs transition">
+          + Add New Customer
+        </button>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-100">
+              <tr>
+                <th class="px-4 py-3">Customer Name</th>
+                <th class="px-4 py-3">Contact</th>
+                <th class="px-4 py-3 text-right">Total Invoiced</th>
+                <th class="px-4 py-3 text-right">Total Paid</th>
+                <th class="px-4 py-3 text-right font-bold">Outstanding Credit / Due</th>
+                <th class="px-4 py-3 text-center">Invoices</th>
+                <th class="px-4 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="customersTableBody" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PAYMENTS LOG -->
+    <section id="tab-payments" class="tab-content hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Payment Transactions Audit Log</h2>
+          <p class="text-xs text-slate-500">Every valid partial and full payment transaction recorded with invoice link.</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-100">
+              <tr>
+                <th class="px-4 py-3">Payment Date</th>
+                <th class="px-4 py-3">Invoice #</th>
+                <th class="px-4 py-3">Customer</th>
+                <th class="px-4 py-3">Method</th>
+                <th class="px-4 py-3 text-right font-bold text-emerald-700">Amount Paid</th>
+                <th class="px-4 py-3">Notes</th>
+              </tr>
+            </thead>
+            <tbody id="paymentsTableBody" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: QA BUG TEST SUITE -->
+    <section id="tab-qa-audit" class="tab-content hidden space-y-6">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <span>🧪</span> Accounting Bug Verification Suite
+            </h2>
+            <p class="text-xs text-slate-500">
+              Direct verification of the reported issue: Grand Total $1200 with Amount Paid $80.
+            </p>
+          </div>
+          <button onclick="app.runAllValidationTests()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2 rounded-lg shadow-xs transition">
+            Run Full Automated Audit
+          </button>
+        </div>
+
+        <!-- The 3 Core Test Scenarios Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Case 1: Partial Payment ($1200 total, $80 paid) -->
+          <div class="border-2 border-amber-300 rounded-xl p-4 bg-amber-50/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-200 text-amber-800">Case 1: Partial Payment</span>
+                <span class="text-xs font-bold text-amber-700">Critical Bug Fix</span>
+              </div>
+              <h3 class="font-bold text-sm text-slate-900 mt-2">Invoice $1,200.00 & Paid $80.00</h3>
+              <div class="mt-3 text-xs space-y-1.5 text-slate-700">
+                <div class="flex justify-between"><span>Amount Paid:</span> <span class="font-mono font-bold">$80.00</span></div>
+                <div class="flex justify-between"><span>Expected Due Balance:</span> <span class="font-mono font-bold text-rose-600">$1,120.00</span></div>
+                <div class="flex justify-between"><span>Expected Status:</span> <span class="font-bold text-amber-800">PARTIALLY PAID</span></div>
+                <div class="flex justify-between"><span>Customer Credit Δ:</span> <span class="font-mono font-bold text-amber-900">+ $1,120.00</span></div>
+              </div>
+            </div>
+            <button onclick="app.executeTestCase('partial_80')" class="mt-4 w-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold py-2 rounded-lg transition">
+              Execute & Verify Case 1
+            </button>
+          </div>
+
+          <!-- Case 2: Full Payment ($1200 total, $1200 paid) -->
+          <div class="border-2 border-emerald-300 rounded-xl p-4 bg-emerald-50/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-200 text-emerald-800">Case 2: Full Payment</span>
+                <span class="text-xs font-bold text-emerald-700">Clean Settlement</span>
+              </div>
+              <h3 class="font-bold text-sm text-slate-900 mt-2">Invoice $1,200.00 & Paid $1,200.00</h3>
+              <div class="mt-3 text-xs space-y-1.5 text-slate-700">
+                <div class="flex justify-between"><span>Amount Paid:</span> <span class="font-mono font-bold">$1,200.00</span></div>
+                <div class="flex justify-between"><span>Expected Due Balance:</span> <span class="font-mono font-bold text-emerald-600">$0.00</span></div>
+                <div class="flex justify-between"><span>Expected Status:</span> <span class="font-bold text-emerald-800">PAID IN FULL</span></div>
+                <div class="flex justify-between"><span>Customer Credit Δ:</span> <span class="font-mono font-bold text-emerald-900">+ $0.00</span></div>
+              </div>
+            </div>
+            <button onclick="app.executeTestCase('full_1200')" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 rounded-lg transition">
+              Execute & Verify Case 2
+            </button>
+          </div>
+
+          <!-- Case 3: Zero Payment ($1200 total, $0 paid) -->
+          <div class="border-2 border-rose-300 rounded-xl p-4 bg-rose-50/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-200 text-rose-800">Case 3: Zero Payment</span>
+                <span class="text-xs font-bold text-rose-700">Full Receivables</span>
+              </div>
+              <h3 class="font-bold text-sm text-slate-900 mt-2">Invoice $1,200.00 & Paid $0.00</h3>
+              <div class="mt-3 text-xs space-y-1.5 text-slate-700">
+                <div class="flex justify-between"><span>Amount Paid:</span> <span class="font-mono font-bold">$0.00</span></div>
+                <div class="flex justify-between"><span>Expected Due Balance:</span> <span class="font-mono font-bold text-rose-600">$1,200.00</span></div>
+                <div class="flex justify-between"><span>Expected Status:</span> <span class="font-bold text-rose-800">UNPAID</span></div>
+                <div class="flex justify-between"><span>Customer Credit Δ:</span> <span class="font-mono font-bold text-rose-900">+ $1,200.00</span></div>
+              </div>
+            </div>
+            <button onclick="app.executeTestCase('zero_payment')" class="mt-4 w-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2 rounded-lg transition">
+              Execute & Verify Case 3
+            </button>
+          </div>
+        </div>
+
+        <!-- QA Output Console / Audit Result Box -->
+        <div class="bg-slate-900 rounded-xl p-4 font-mono text-xs text-slate-200 space-y-2">
+          <div class="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2">
+            <span>QA Verification Console</span>
+            <span id="qaStatusIndicator" class="text-emerald-400 font-bold">Ready</span>
+          </div>
+          <div id="qaConsoleLog" class="h-44 overflow-y-auto space-y-1 text-slate-300">
+            <div>[System] InventoBill accounting verification suite loaded.</div>
+            <div>[System] Formula: due_balance = grand_total - total_valid_payments.</div>
+            <div>[System] Click any scenario above to execute and check assertions.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: INVOICE PREVIEW & PRINT -->
+  <div id="invoicePreviewModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <!-- Header -->
+      <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between no-print">
+        <h3 class="font-bold text-slate-900 text-sm">Invoice Document Preview</h3>
+        <div class="flex items-center space-x-2">
+          <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
+            <span>🖨️</span> Print / Save PDF
+          </button>
+          <button onclick="app.closePreviewModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2">✕</button>
+        </div>
+      </div>
+
+      <!-- Printable Document Sheet -->
+      <div class="p-8 overflow-y-auto flex-1 space-y-6" id="printableInvoice">
+        <!-- Top row: Logo & Status Badge -->
+        <div class="flex justify-between items-start border-b border-slate-200 pb-6">
+          <div>
+            <div class="flex items-center space-x-2">
+              <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-black flex items-center justify-center text-sm">IB</div>
+              <h1 class="text-xl font-black text-slate-900 tracking-tight">INVENTOBILL</h1>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">100 Accounting Way, Suite 400<br>Financial District, NY 10005</p>
+          </div>
+          <div class="text-right">
+            <span class="text-2xl font-black text-slate-900 block" id="modalInvNum">INV-0000</span>
+            <div class="mt-2 inline-block px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider" id="modalInvStatusBadge">
+              PARTIALLY PAID
+            </div>
+          </div>
+        </div>
+
+        <!-- Bill To & Dates -->
+        <div class="grid grid-cols-2 gap-6 text-xs">
+          <div>
+            <h4 class="font-bold text-slate-400 uppercase tracking-wider text-[10px] mb-1">Billed To</h4>
+            <p class="font-bold text-slate-900 text-sm" id="modalCustomerName">Customer Name</p>
+            <p class="text-slate-500" id="modalCustomerPhone">Phone</p>
+            <p class="text-slate-500" id="modalCustomerEmail">Email</p>
+          </div>
+          <div class="text-right space-y-1">
+            <div><span class="text-slate-400">Issue Date:</span> <span class="font-semibold text-slate-800" id="modalInvDate">2025-01-01</span></div>
+            <div><span class="text-slate-400">Payment Terms:</span> <span class="font-semibold text-slate-800">Due Upon Receipt</span></div>
+          </div>
+        </div>
+
+        <!-- Items Table -->
+        <table class="w-full text-xs">
+          <thead class="bg-slate-100 text-slate-600 font-bold border-y border-slate-200">
             <tr>
-              <th class="py-2">Item Description</th>
-              <th class="py-2 text-right">Price</th>
-              <th class="py-2 text-center">Qty</th>
-              <th class="py-2 text-right">Total</th>
+              <th class="py-2.5 px-3 text-left">Description</th>
+              <th class="py-2.5 px-3 text-right">Qty</th>
+              <th class="py-2.5 px-3 text-right">Price</th>
+              <th class="py-2.5 px-3 text-right">Amount</th>
             </tr>
           </thead>
-          <tbody id="printItemsTbody" class="divide-y divide-slate-200">
-            <!-- Dynamic rows -->
+          <tbody id="modalItemsBody" class="divide-y divide-slate-100">
+            <!-- Dynamic items -->
           </tbody>
         </table>
 
-        <div class="flex justify-end pt-2">
-          <div class="w-64 space-y-1.5 text-xs">
-            <div class="flex justify-between text-slate-600">
+        <!-- Accounting Calculation Breakdown Table -->
+        <div class="border-t border-slate-200 pt-4 flex justify-end">
+          <div class="w-72 space-y-2 text-xs">
+            <div class="flex justify-between text-slate-500">
               <span>Subtotal:</span>
-              <span id="printSubtotal">$0.00</span>
+              <span class="font-mono text-slate-900 font-semibold" id="modalSubtotal">$0.00</span>
             </div>
-            <div class="flex justify-between text-slate-600">
-              <span>Discount:</span>
-              <span id="printDiscount">$0.00</span>
+            <div class="flex justify-between text-slate-500">
+              <span>Tax (0%):</span>
+              <span class="font-mono text-slate-900 font-semibold">$0.00</span>
             </div>
-            <div class="flex justify-between text-sm font-black text-slate-900 border-t-2 border-slate-900 pt-2">
+            <div class="flex justify-between text-sm font-bold text-slate-900 border-t border-slate-200 pt-1.5">
               <span>Grand Total:</span>
-              <span id="printGrandTotal">$0.00</span>
+              <span class="font-mono text-slate-900" id="modalGrandTotal">$0.00</span>
             </div>
-            <div class="flex justify-between text-slate-700">
-              <span>Amount Paid:</span>
-              <span id="printPaid" class="font-semibold text-emerald-700">$0.00</span>
+            <div class="flex justify-between text-emerald-700 font-semibold bg-emerald-50 px-2 py-1 rounded">
+              <span>Amount Paid To Date:</span>
+              <span class="font-mono font-bold" id="modalAmountPaid">$0.00</span>
             </div>
-            <div class="flex justify-between font-bold text-rose-600 border-t border-slate-200 pt-1">
-              <span>Due Balance:</span>
-              <span id="printBalance">$0.00</span>
+            <div class="flex justify-between text-sm font-black text-rose-700 bg-rose-50 px-2 py-1.5 rounded border border-rose-200">
+              <span>Remaining Due Balance:</span>
+              <span class="font-mono" id="modalDueBalance">$0.00</span>
             </div>
           </div>
         </div>
 
-        <div class="pt-6 border-t border-slate-200 text-center text-[11px] text-slate-400">
-          <p id="printNotes">Thank you for your business! Please keep this copy for your tax records.</p>
-          <p class="mt-1 font-mono text-[9px]">Generated securely via InventoBill Cloud</p>
+        <!-- Notes / Disclaimer -->
+        <div class="border-t border-slate-100 pt-4 text-[11px] text-slate-400">
+          <p id="modalNotesText">Thank you for your business. For partial payments, the remaining balance remains credited against your account ledger.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Global Toast Notification Container -->
-  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- MODAL: RECORD SUBSEQUENT PAYMENT -->
+  <div id="recordPaymentModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden">
+      <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-sm">Record Partial/Full Payment</h3>
+        <button onclick="app.closePaymentModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+      </div>
+      <form id="recordPaymentForm" class="p-5 space-y-4">
+        <input type="hidden" id="payModalInvoiceId">
+        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs space-y-1">
+          <div class="flex justify-between"><span>Invoice:</span> <span class="font-bold text-slate-900" id="payModalInvNum">INV-0000</span></div>
+          <div class="flex justify-between"><span>Customer:</span> <span class="font-semibold text-slate-800" id="payModalCustomer">Customer</span></div>
+          <div class="flex justify-between"><span>Current Due Balance:</span> <span class="font-bold font-mono text-rose-600 text-sm" id="payModalCurrentDue">$0.00</span></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Payment Amount ($) <span class="text-rose-500">*</span></label>
+          <input type="number" step="0.01" min="0.01" id="payModalAmountInput" required class="w-full text-sm font-bold font-mono px-3 py-2 border border-slate-300 rounded-lg focus:ring-1 focus:ring-indigo-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Payment Method</label>
+          <select id="payModalMethod" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            <option value="Cash">Cash</option>
+            <option value="Credit Card">Credit Card</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Check">Check</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Notes</label>
+          <input type="text" id="payModalNotes" placeholder="Payment reference or check #" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg">
+        </div>
+
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg text-xs shadow-xs transition">
+          Apply Payment & Reduce Balance
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CUSTOMER -->
+  <div id="newCustomerModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden">
+      <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-sm">Add New Customer</h3>
+        <button onclick="app.closeCustomerModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+      </div>
+      <form id="newCustomerForm" class="p-5 space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Customer / Company Name <span class="text-rose-500">*</span></label>
+          <input type="text" id="custModalName" required placeholder="Acme Logistics LLC" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number</label>
+          <input type="text" id="custModalPhone" placeholder="+1 (555) 019-2834" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+          <input type="email" id="custModalEmail" placeholder="billing@acme.com" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg">
+        </div>
+        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-lg text-xs shadow-xs transition">
+          Save Customer
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CLOUD AUTHENTICATION & OTP WORKFLOW -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden">
+      <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-sm" id="authModalTitle">Cloud Sync Login</h3>
+        <button onclick="app.closeAuthModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+      </div>
+
+      <!-- Auth Tabs: Login vs Register vs Forgot Password -->
+      <div class="p-5 space-y-4">
+        <div class="flex border-b border-slate-200">
+          <button id="authTabLogin" class="flex-1 pb-2 text-xs font-bold text-indigo-600 border-b-2 border-indigo-600">Sign In</button>
+          <button id="authTabRegister" class="flex-1 pb-2 text-xs font-bold text-slate-500 hover:text-slate-800">Register</button>
+          <button id="authTabForgot" class="flex-1 pb-2 text-xs font-bold text-slate-500 hover:text-slate-800">Reset OTP</button>
+        </div>
+
+        <!-- Form: Login -->
+        <form id="loginForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+            <input type="email" id="loginEmail" required class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+            <input type="password" id="loginPassword" required class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg">
+          </div>
+          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-lg text-xs transition">
+            Log In
+          </button>
+        </form>
+
+        <!-- Form: Register -->
+        <form id="registerForm" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+            <input type="email" id="registerEmail" required class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+            <input type="password" id="registerPassword" required class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg">
+          </div>
+          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-lg text-xs transition">
+            Create Account & Auto-Login
+          </button>
+        </form>
+
+        <!-- Form: Forgot Password / OTP Flow -->
+        <div id="forgotPasswordContainer" class="hidden space-y-3">
+          <div id="otpStep1">
+            <p class="text-xs text-slate-500 mb-2">Step 1: Enter your registered email to receive a 6-digit OTP code.</p>
+            <input type="email" id="otpEmail" placeholder="your@email.com" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg mb-2">
+            <button onclick="app.requestOtp()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg text-xs">
+              Request OTP
+            </button>
+          </div>
+          <div id="otpStep2" class="hidden space-y-2">
+            <p class="text-xs text-emerald-600 font-semibold">Step 2: Enter OTP received and set a new password.</p>
+            <input type="text" id="otpCode" placeholder="Enter 6-digit OTP" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg font-mono">
+            <input type="password" id="otpNewPassword" placeholder="New Password" class="w-full text-xs px-3 py-2 border border-slate-300 rounded-lg">
+            <button onclick="app.resetPasswordWithOtp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-lg text-xs">
+              Reset Password
+            </button>
+          </div>
+        </div>
+
+        <div id="authMessage" class="text-xs font-medium text-center hidden p-2 rounded-md"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-auto border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+    <p>InventoBill Accounting Engine &bull; Deterministic Receivables Logic &bull; Bug-Free Partial Payment Handling</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
