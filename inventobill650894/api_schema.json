@@ -5,80 +5,78 @@
     "user": ["own"]
   },
   "collections": {
-    "products": {
+    "invoices": {
       "fields": {
-        "name": "string",
-        "sku": "string",
-        "category": "string",
-        "purchase_price": "number",
-        "selling_price": "number",
-        "stock": "number",
-        "min_stock": "number"
+        "invoice_number": "string",
+        "customer_id": "string",
+        "customer_name": "string",
+        "subtotal": "number",
+        "tax_amount": "number",
+        "grand_total": "number",
+        "amount_paid": "number",
+        "due_balance": "number",
+        "status": "string",
+        "items_json": "string",
+        "date": "string",
+        "due_date": "string",
+        "notes": "string"
       },
       "operations": ["create", "read", "update", "delete"]
     },
     "customers": {
       "fields": {
         "name": "string",
-        "phone": "string",
         "email": "string",
-        "address": "string"
+        "phone": "string",
+        "company": "string",
+        "outstanding_balance": "number",
+        "total_invoiced": "number",
+        "total_paid": "number"
       },
       "operations": ["create", "read", "update", "delete"]
     },
-    "suppliers": {
+    "payments": {
+      "fields": {
+        "invoice_id": "string",
+        "invoice_number": "string",
+        "customer_id": "string",
+        "amount": "number",
+        "payment_date": "string",
+        "payment_method": "string",
+        "notes": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    },
+    "products": {
       "fields": {
         "name": "string",
-        "phone": "string",
-        "email": "string",
-        "address": "string"
-      },
-      "operations": ["create", "read", "update", "delete"]
-    },
-    "sales": {
-      "fields": {
-        "invoice_no": "string",
-        "customer_id": "string",
-        "customer_name": "string",
-        "date": "string",
-        "subtotal": "number",
-        "discount": "number",
-        "grand_total": "number",
-        "paid_amount": "number",
-        "balance_amount": "number",
-        "payment_mode": "string",
-        "items_json": "string",
-        "notes": "string"
-      },
-      "operations": ["create", "read", "update", "delete"]
-    },
-    "purchases": {
-      "fields": {
-        "purchase_no": "string",
-        "supplier_id": "string",
-        "supplier_name": "string",
-        "date": "string",
-        "subtotal": "number",
-        "grand_total": "number",
-        "paid_amount": "number",
-        "balance_amount": "number",
-        "payment_mode": "string",
-        "items_json": "string",
-        "notes": "string"
+        "sku": "string",
+        "unit_price": "number",
+        "stock": "number"
       },
       "operations": ["create", "read", "update", "delete"]
     }
   },
   "logic": {
-    "invoice_balance": {
+    "due_balance": {
       "type": "calculation",
-      "inputs": ["grand_total", "paid_amount"],
-      "formula": "grand_total - paid_amount"
+      "inputs": ["grand_total", "amount_paid"],
+      "formula": "grand_total - amount_paid"
     },
-    "gross_profit": {
+    "invoice_status": {
       "type": "calculation",
-      "inputs": ["total_sales", "total_purchases"],
-      "formula": "total_sales - total_purchases"
+      "inputs": ["grand_total", "amount_paid", "due_balance"],
+      "formula": "due_balance <= 0 ? 'PAID IN FULL' : (amount_paid > 0 ? 'PARTIALLY PAID' : 'UNPAID')"
+    },
+    "customer_outstanding": {
+      "type": "calculation",
+      "inputs": ["previous_balance", "new_due_balance"],
+      "formula": "previous_balance + new_due_balance"
+    },
+    "receivables_total": {
+      "type": "calculation",
+      "inputs": ["invoices_due_balances"],
+      "formula": "sum(invoices.due_balance)"
     }
   }
 }
