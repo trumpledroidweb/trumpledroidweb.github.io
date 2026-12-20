@@ -1,0 +1,95 @@
+{
+  "steps": [
+    {
+      "step": 1,
+      "title": "Application Architecture & State Planning",
+      "description": "Establish metadata, client-side configuration, local state management, and API endpoints for SimpleBiz.",
+      "files": ["app-meta.json", "api_schema.json"],
+      "status": "pending"
+    },
+    {
+      "step": 2,
+      "title": "Core Layout and Navigation Shell",
+      "description": "Construct responsive navigation architecture with desktop sidebar, mobile header, and mobile bottom navigation bar.",
+      "files": ["index.html"],
+      "status": "pending"
+    },
+    {
+      "step": 3,
+      "title": "Design System and Styling Setup",
+      "description": "Implement modern Navy and Teal styling tokens, interactive elements, modal overlays, and toast notifications.",
+      "files": ["style.css"],
+      "status": "pending"
+    },
+    {
+      "step": 4,
+      "title": "Backend API Client & Authentication Layer",
+      "description": "Integrate register, login, logout, and OTP password reset workflows with persistent Bearer token authorization.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 5,
+      "title": "Private Cloud Image Worker Client",
+      "description": "Implement canvas-based client-side image compression (<200KB), authenticated upload, authenticated retrieval, and deletion.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 6,
+      "title": "Dashboard Metrics & Business Analytics",
+      "description": "Build real-time local computational pipelines for total products, customers, sales turnover, expenses, and activity feeds.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 7,
+      "title": "Product Catalog & Inventory Management",
+      "description": "Develop product creation, SKU tracking, category management, pricing calculation, image uploading, and stock tracking.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 8,
+      "title": "Customer Directory & Ledger",
+      "description": "Implement customer management with contact details, address records, purchase history aggregation, and outstanding balance monitoring.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 9,
+      "title": "Sales Order Creation & Stock Auto-Deduction",
+      "description": "Build multi-item sales register with dynamic total, payment method tracking, pending balances, and automated stock deductions.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 10,
+      "title": "Expense Tracking & Digital Receipt Storage",
+      "description": "Create expense logging interface with categorization, receipt image uploads, date filtering, and total calculation.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 11,
+      "title": "Business Media Gallery",
+      "description": "Implement photo showcase gallery with device uploads, live preview, descriptions, image replacement, and deletion.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 12,
+      "title": "Business Reports & Financial Summary",
+      "description": "Generate daily and monthly sales summaries, category-wise expense breakdowns, stock alerts, and customer receivables reports.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 13,
+      "title": "Building simplebiz",
+      "description": "Finalize end-to-end integration, error resilience, responsive verification, and user workflow validation.",
+      "files": ["index.html", "style.css", "script.js"],
+      "status": "pending"
+    }
+  ]
+}
