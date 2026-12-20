@@ -1,0 +1,81 @@
+{
+  "steps": [
+    {
+      "step": 1,
+      "title": "Initialize Application Architecture",
+      "description": "Configure app metadata, data contracts, and client-side state models for Cloud Notes.",
+      "files": ["app-meta.json", "api_schema.json"],
+      "status": "pending"
+    },
+    {
+      "step": 2,
+      "title": "Establish Responsive HTML Shell",
+      "description": "Construct semantic HTML5 layout with sidebar, navigation bar, note grid, modals, and toasts.",
+      "files": ["index.html"],
+      "status": "pending"
+    },
+    {
+      "step": 3,
+      "title": "Configure Modern SaaS UI Styles",
+      "description": "Load Tailwind CSS browser runtime and define custom scrollbars, animations, and color themes.",
+      "files": ["style.css"],
+      "status": "pending"
+    },
+    {
+      "step": 4,
+      "title": "Implement Cloud Notes API Client",
+      "description": "Build reusable API client for authentication, generic /data CRUD, and OTP password recovery.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 5,
+      "title": "Develop User Authentication Flow",
+      "description": "Code registration, login, logout, and token retention workflows matching the backend contract.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 6,
+      "title": "Build Email OTP Password Reset",
+      "description": "Implement two-step OTP request and password reset handling with app_id verification.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 7,
+      "title": "Implement Cloud Notes Synchronization",
+      "description": "Fetch, store, update, and delete user notes using GET, POST, PUT, and DELETE /data endpoints.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 8,
+      "title": "Build Client-Side Search and Category Filtering",
+      "description": "Execute instant search across title and description and filter by category tags and pinned status.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 9,
+      "title": "Implement Offline Statistics and Calculations",
+      "description": "Calculate word counts, character lengths, category summaries, and read times locally in JavaScript.",
+      "files": ["script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 10,
+      "title": "Integrate Note Editor and Color Palette",
+      "description": "Create intuitive note creation and editing modal with palette selection, pin toggle, and character limit checks.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 11,
+      "title": "Building cloudnotes",
+      "description": "Verify complete cloud sync, authentication persistence, responsive layout, and end-to-end data integrity.",
+      "files": ["index.html", "style.css", "script.js", "api_schema.json", "app-meta.json"],
+      "status": "pending"
+    }
+  ]
+}
