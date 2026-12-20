@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>InventoBill - Accurate Invoicing & Receivables</title>
+  <title>inventobill</title>
   <!-- Tailwind CSS v4 Browser CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="style.css">
@@ -99,7 +99,6 @@
 
     <!-- TAB 1: DASHBOARD -->
     <section id="tab-dashboard" class="tab-content space-y-6">
-      <!-- KPI Stats Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs">
           <div class="flex items-center justify-between text-slate-500 text-xs font-medium uppercase tracking-wider">
@@ -140,7 +139,6 @@
 
       <!-- Quick Action & Verification Cards -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Live Audit Breakdown -->
         <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-2xs lg:col-span-2 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-slate-900 text-base">Receivables & Aging Summary</h3>
@@ -239,9 +237,7 @@
                 <th class="px-4 py-3 text-center">Action</th>
               </tr>
             </thead>
-            <tbody id="dashboardInvoicesTable" class="divide-y divide-slate-100">
-              <!-- Populated by JS -->
-            </tbody>
+            <tbody id="dashboardInvoicesTable" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
@@ -293,9 +289,7 @@
                 <th class="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody id="invoicesListTable" class="divide-y divide-slate-100">
-              <!-- Populated by JS -->
-            </tbody>
+            <tbody id="invoicesListTable" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
@@ -323,14 +317,11 @@
       </div>
 
       <form id="createInvoiceForm" class="space-y-6">
-        <!-- Customer & Meta Section -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-white p-5 rounded-xl border border-slate-200">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Customer <span class="text-rose-500">*</span></label>
             <div class="flex gap-2">
-              <select id="invoiceCustomerSelect" required class="flex-1 text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500 bg-white">
-                <!-- Dynamically populated -->
-              </select>
+              <select id="invoiceCustomerSelect" required class="flex-1 text-xs px-3 py-2 border border-slate-200 rounded-lg focus:ring-1 focus:ring-indigo-500 bg-white"></select>
               <button type="button" onclick="app.openNewCustomerModal()" class="px-2.5 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-semibold text-slate-700" title="Quick Add Customer">+</button>
             </div>
             <div id="selectedCustomerCreditInfo" class="text-[11px] text-slate-500 mt-1">
@@ -349,7 +340,6 @@
           </div>
         </div>
 
-        <!-- Line Items Section -->
         <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Line Items (Stock Deductible)</h3>
@@ -369,9 +359,7 @@
                   <th class="p-2 text-center w-12"></th>
                 </tr>
               </thead>
-              <tbody id="lineItemsBody" class="divide-y divide-slate-100">
-                <!-- Line items inserted here -->
-              </tbody>
+              <tbody id="lineItemsBody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
         </div>
@@ -417,7 +405,7 @@
               </div>
             </div>
 
-            <!-- The Critical Amount Paid Now Input -->
+            <!-- Amount Paid Now Input -->
             <div class="pt-3 border-t border-slate-800">
               <label class="block text-xs font-bold text-amber-300 mb-1">
                 Amount Paid Now ($) <span class="text-slate-400 font-normal">(Partial or Full)</span>
@@ -487,9 +475,7 @@
                 <th class="px-4 py-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody id="customersTableBody" class="divide-y divide-slate-100">
-              <!-- Populated by JS -->
-            </tbody>
+            <tbody id="customersTableBody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
@@ -517,9 +503,7 @@
                 <th class="px-4 py-3">Notes</th>
               </tr>
             </thead>
-            <tbody id="paymentsTableBody" class="divide-y divide-slate-100">
-              <!-- Populated by JS -->
-            </tbody>
+            <tbody id="paymentsTableBody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
@@ -625,7 +609,6 @@
   <!-- MODAL: INVOICE PREVIEW & PRINT -->
   <div id="invoicePreviewModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
     <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-      <!-- Header -->
       <div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between no-print">
         <h3 class="font-bold text-slate-900 text-sm">Invoice Document Preview</h3>
         <div class="flex items-center space-x-2">
@@ -636,9 +619,7 @@
         </div>
       </div>
 
-      <!-- Printable Document Sheet -->
       <div class="p-8 overflow-y-auto flex-1 space-y-6" id="printableInvoice">
-        <!-- Top row: Logo & Status Badge -->
         <div class="flex justify-between items-start border-b border-slate-200 pb-6">
           <div>
             <div class="flex items-center space-x-2">
@@ -655,7 +636,6 @@
           </div>
         </div>
 
-        <!-- Bill To & Dates -->
         <div class="grid grid-cols-2 gap-6 text-xs">
           <div>
             <h4 class="font-bold text-slate-400 uppercase tracking-wider text-[10px] mb-1">Billed To</h4>
@@ -669,7 +649,6 @@
           </div>
         </div>
 
-        <!-- Items Table -->
         <table class="w-full text-xs">
           <thead class="bg-slate-100 text-slate-600 font-bold border-y border-slate-200">
             <tr>
@@ -679,9 +658,7 @@
               <th class="py-2.5 px-3 text-right">Amount</th>
             </tr>
           </thead>
-          <tbody id="modalItemsBody" class="divide-y divide-slate-100">
-            <!-- Dynamic items -->
-          </tbody>
+          <tbody id="modalItemsBody" class="divide-y divide-slate-100"></tbody>
         </table>
 
         <!-- Accounting Calculation Breakdown Table -->
@@ -710,7 +687,6 @@
           </div>
         </div>
 
-        <!-- Notes / Disclaimer -->
         <div class="border-t border-slate-100 pt-4 text-[11px] text-slate-400">
           <p id="modalNotesText">Thank you for your business. For partial payments, the remaining balance remains credited against your account ledger.</p>
         </div>
@@ -795,7 +771,6 @@
         <button onclick="app.closeAuthModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
       </div>
 
-      <!-- Auth Tabs: Login vs Register vs Forgot Password -->
       <div class="p-5 space-y-4">
         <div class="flex border-b border-slate-200">
           <button id="authTabLogin" class="flex-1 pb-2 text-xs font-bold text-indigo-600 border-b-2 border-indigo-600">Sign In</button>
@@ -803,7 +778,6 @@
           <button id="authTabForgot" class="flex-1 pb-2 text-xs font-bold text-slate-500 hover:text-slate-800">Reset OTP</button>
         </div>
 
-        <!-- Form: Login -->
         <form id="loginForm" class="space-y-3">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
@@ -818,7 +792,6 @@
           </button>
         </form>
 
-        <!-- Form: Register -->
         <form id="registerForm" class="hidden space-y-3">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
@@ -833,7 +806,6 @@
           </button>
         </form>
 
-        <!-- Form: Forgot Password / OTP Flow -->
         <div id="forgotPasswordContainer" class="hidden space-y-3">
           <div id="otpStep1">
             <p class="text-xs text-slate-500 mb-2">Step 1: Enter your registered email to receive a 6-digit OTP code.</p>
