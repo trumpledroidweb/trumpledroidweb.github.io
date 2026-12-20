@@ -1,13 +1,13 @@
-/* Professional Navy and Slate Styling */
 @layer base {
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    color: #1e293b;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-/* Custom Scrollbars */
+/* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -23,55 +23,51 @@
   background: #94a3b8;
 }
 
-/* Invoice Print Stylesheet */
+/* Print styles for authentic invoice generation */
 @media print {
   body * {
     visibility: hidden;
   }
-  #printInvoiceArea, #printInvoiceArea * {
+  #printableInvoice, #printableInvoice * {
     visibility: visible;
   }
-  #printInvoiceArea {
-    position: fixed;
+  #printableInvoice {
+    position: absolute;
     left: 0;
     top: 0;
     width: 100%;
     margin: 0;
     padding: 24px;
-    background: #ffffff;
-    box-shadow: none;
-    border: none;
-    z-index: 999999;
+    background: white;
   }
   .no-print {
     display: none !important;
   }
 }
 
-/* Card Subtle Elevation */
-.app-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.75rem;
-  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.05);
+/* Badge and micro styling */
+.badge-paid {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+.badge-partial {
+  background-color: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+}
+.badge-unpaid {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
 }
 
 .table-row-hover:hover {
   background-color: #f8fafc;
 }
 
-/* Toast styling animations */
-@keyframes slideIn {
-  from {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.toast-animate {
-  animation: slideIn 0.25s ease-out forwards;
+/* Smooth modal fade */
+.modal-backdrop {
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(2px);
 }
