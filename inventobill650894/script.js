@@ -106,7 +106,6 @@ class InventoBillApp {
     if (localCustomers) {
       this.customers = JSON.parse(localCustomers);
     } else {
-      // Default initial customer matching sample billing profiles
       this.customers = [
         {
           id: 'cust_101',
@@ -144,19 +143,16 @@ class InventoBillApp {
       this.payments = [];
     }
 
-    // Default products catalog
     this.products = [
       { id: 'prod_1', name: 'Commercial Server Unit', sku: 'SRV-100', unit_price: 1200, stock: 45 },
       { id: 'prod_2', name: 'Enterprise Router Switch', sku: 'NET-400', unit_price: 400, stock: 80 },
       { id: 'prod_3', name: 'Software License Pack', sku: 'LIC-080', unit_price: 80, stock: 999 }
     ];
 
-    // Attempt cloud sync if authenticated
     if (this.token) {
       await this.syncFromCloud();
     }
 
-    // Recalculate customer ledgers from scratch to ensure complete ledger consistency
     this.recalculateAllCustomerLedgers();
   }
 
@@ -234,10 +230,8 @@ class InventoBillApp {
 
   /* ----------------------------------------------------
    * Ledger Audit & Synchronization
-   * Computes receivables and customer outstanding balance
    * ---------------------------------------------------- */
   recalculateAllCustomerLedgers() {
-    // Reset customer totals
     const customerMap = {};
     this.customers.forEach(c => {
       customerMap[c.id] = {
@@ -247,7 +241,6 @@ class InventoBillApp {
       };
     });
 
-    // Sum every invoice
     this.invoices.forEach(inv => {
       const cId = inv.customer_id;
       if (customerMap[cId]) {
@@ -257,7 +250,6 @@ class InventoBillApp {
       }
     });
 
-    // Write back to customer records
     this.customers.forEach(c => {
       if (customerMap[c.id]) {
         c.total_invoiced = customerMap[c.id].total_invoiced;
@@ -273,7 +265,6 @@ class InventoBillApp {
    * Event Handlers & UI Binding
    * ---------------------------------------------------- */
   bindEvents() {
-    // Navigation Tabs
     document.querySelectorAll('.nav-tab').forEach(tabBtn => {
       tabBtn.addEventListener('click', () => {
         const target = tabBtn.getAttribute('data-tab');
@@ -281,7 +272,6 @@ class InventoBillApp {
       });
     });
 
-    // Quick test button on banner
     const quickBtn = document.getElementById('quickTest80Btn');
     if (quickBtn) {
       quickBtn.addEventListener('click', () => {
@@ -289,50 +279,42 @@ class InventoBillApp {
       });
     }
 
-    // Invoice Form: Amount Paid input event
     const amountPaidInput = document.getElementById('formAmountPaidInput');
     if (amountPaidInput) {
       amountPaidInput.addEventListener('input', () => this.updateFormCalculations());
     }
 
-    // Invoice Form: Customer select change
     const custSelect = document.getElementById('invoiceCustomerSelect');
     if (custSelect) {
       custSelect.addEventListener('change', () => this.updateFormCalculations());
     }
 
-    // Invoice Form Submission
     const invoiceForm = document.getElementById('createInvoiceForm');
     if (invoiceForm) {
       invoiceForm.addEventListener('submit', (e) => this.handleInvoiceSubmit(e));
     }
 
-    // Search and Filter on invoices list
     const searchInput = document.getElementById('invoiceSearchInput');
     const filterSelect = document.getElementById('invoiceStatusFilter');
     if (searchInput) searchInput.addEventListener('input', () => this.renderInvoicesTable());
     if (filterSelect) filterSelect.addEventListener('change', () => this.renderInvoicesTable());
 
-    // Record Payment Form
     const payForm = document.getElementById('recordPaymentForm');
     if (payForm) {
       payForm.addEventListener('submit', (e) => this.handleRecordPaymentSubmit(e));
     }
 
-    // New Customer Form
     const custForm = document.getElementById('newCustomerForm');
     if (custForm) {
       custForm.addEventListener('submit', (e) => this.handleNewCustomerSubmit(e));
     }
 
-    // Auth Modal handlers
     const authModalBtn = document.getElementById('authModalBtn');
     if (authModalBtn) authModalBtn.addEventListener('click', () => this.openAuthModal());
 
     const logoutBtn = document.getElementById('logoutBtn');
     if (logoutBtn) logoutBtn.addEventListener('click', () => this.logout());
 
-    // Auth Sub-tabs
     const tabLogin = document.getElementById('authTabLogin');
     const tabRegister = document.getElementById('authTabRegister');
     const tabForgot = document.getElementById('authTabForgot');
@@ -378,7 +360,6 @@ class InventoBillApp {
   }
 
   setupPresetForm(targetGrandTotal, targetPaidNow) {
-    // Populate with 1 line item representing targetGrandTotal
     this.currentLineItems = [
       {
         description: 'Enterprise Solution Licensing & Setup',
@@ -466,7 +447,6 @@ class InventoBillApp {
       tbody.appendChild(tr);
     });
 
-    // Bind item change events
     tbody.querySelectorAll('.item-desc').forEach(input => {
       input.addEventListener('input', (e) => {
         const idx = e.target.getAttribute('data-index');
@@ -543,7 +523,6 @@ class InventoBillApp {
 
   /* ----------------------------------------------------
    * Invoice Creation & Database Transaction Consistency
-   * Requirement 4: Save payment and invoice balances consistently
    * ---------------------------------------------------- */
   async handleInvoiceSubmit(e) {
     e.preventDefault();
@@ -568,10 +547,8 @@ class InventoBillApp {
     const paidInput = document.getElementById('formAmountPaidInput');
     const amountPaid = this.roundCent(parseFloat(paidInput ? paidInput.value : 0) || 0);
 
-    // Apply strict calculation
     const acct = this.computeAccounting(grandTotal, amountPaid);
 
-    // Construct persistent Invoice record
     const newInvoice = {
       id: 'inv_' + Date.now(),
       invoice_number: invNum,
@@ -589,7 +566,6 @@ class InventoBillApp {
       notes: notes || 'Standard commercial invoice'
     };
 
-    // If an initial payment is made (> 0), record in payment log
     let paymentRecord = null;
     if (acct.amountPaid > 0) {
       paymentRecord = {
@@ -606,14 +582,10 @@ class InventoBillApp {
       this.saveLocal('ib_payments', this.payments);
     }
 
-    // Save locally
     this.invoices.unshift(newInvoice);
     this.saveLocal('ib_invoices', this.invoices);
-
-    // Recalculate customer ledgers
     this.recalculateAllCustomerLedgers();
 
-    // If online, perform consistent cloud persistence
     if (this.token) {
       try {
         await this.apiCreate('invoices', newInvoice);
@@ -683,13 +655,11 @@ class InventoBillApp {
     const appliedAmount = Math.min(payAmount, inv.due_balance);
     const newTotalPaid = this.roundCent(inv.amount_paid + appliedAmount);
 
-    // Recompute strictly
     const acct = this.computeAccounting(inv.grand_total, newTotalPaid);
     inv.amount_paid = acct.amountPaid;
     inv.due_balance = acct.dueBalance;
     inv.status = acct.status;
 
-    // Create payment transaction
     const payRecord = {
       id: 'pay_' + Date.now(),
       invoice_id: inv.id,
@@ -704,10 +674,8 @@ class InventoBillApp {
     this.payments.unshift(payRecord);
     this.saveLocal('ib_payments', this.payments);
     this.saveLocal('ib_invoices', this.invoices);
-
     this.recalculateAllCustomerLedgers();
 
-    // Cloud update if online
     if (this.token) {
       try {
         await this.apiCreate('payments', payRecord);
@@ -756,7 +724,6 @@ class InventoBillApp {
     document.getElementById('modalDueBalance').textContent = this.formatCurrency(inv.due_balance);
     document.getElementById('modalNotesText').textContent = inv.notes || 'Payment terms: Due upon receipt.';
 
-    // Populate items
     const tbody = document.getElementById('modalItemsBody');
     tbody.innerHTML = '';
     let items = [];
@@ -874,7 +841,6 @@ class InventoBillApp {
     totalPaid = this.roundCent(totalPaid);
     totalReceivables = this.roundCent(totalReceivables);
 
-    // KPI values
     document.getElementById('kpiTotalInvoiced').textContent = this.formatCurrency(totalInvoiced);
     document.getElementById('kpiInvoiceCount').textContent = `${this.invoices.length} total invoices`;
 
@@ -889,7 +855,6 @@ class InventoBillApp {
     document.getElementById('kpiPartialCount').textContent = partialCount;
     document.getElementById('kpiPartialSum').textContent = `${this.formatCurrency(partialSum)} outstanding in partials`;
 
-    // Breakdown cards
     document.getElementById('cardFullyPaidCount').textContent = paidCount;
     document.getElementById('cardFullyPaidSum').textContent = this.formatCurrency(paidSum);
     document.getElementById('cardPartiallyPaidCount').textContent = partialCount;
@@ -897,7 +862,6 @@ class InventoBillApp {
     document.getElementById('cardUnpaidCount').textContent = unpaidCount;
     document.getElementById('cardUnpaidSum').textContent = this.formatCurrency(unpaidSum);
 
-    // Accounting Balance Verification: Invoiced = Paid + Receivables
     const sumCheck = this.roundCent(totalPaid + totalReceivables);
     const diff = Math.abs(totalInvoiced - sumCheck);
     const balCheckEl = document.getElementById('accountingBalanceCheck');
@@ -909,7 +873,6 @@ class InventoBillApp {
       balCheckEl.className = 'font-bold text-rose-600';
     }
 
-    // Dashboard Recent Invoices
     const tbody = document.getElementById('dashboardInvoicesTable');
     if (!tbody) return;
     tbody.innerHTML = '';
@@ -1114,18 +1077,15 @@ class InventoBillApp {
       appendLog(`[TEST 3] EXECUTION: Grand Total $${grandTotal}, Paid Now $${paidNow} (Zero Paid)`, 'text-rose-300 font-bold');
     }
 
-    // 1. Calculate via engine
     const acct = this.computeAccounting(grandTotal, paidNow);
 
     appendLog(`[STEP 1] Formula evaluation: due_balance = grand_total (${grandTotal}) - amount_paid (${paidNow})`);
     appendLog(`         Computed due_balance: $${acct.dueBalance.toFixed(2)}`);
     appendLog(`         Computed payment status: "${acct.status}"`);
 
-    // 2. Perform automated assertions
     let assertionsPassed = true;
 
     if (caseType === 'partial_80') {
-      // Expectation: Due = 1120, Status = PARTIALLY PAID
       if (acct.dueBalance === 1120.00) {
         appendLog(`[PASS] Due balance assertion PASSED: Expected $1,120.00, got $${acct.dueBalance.toFixed(2)}`, 'text-emerald-400');
       } else {
@@ -1162,7 +1122,6 @@ class InventoBillApp {
       }
     }
 
-    // 3. Create actual verified test transaction into the system
     const targetCust = this.customers[0];
     const initialCustBal = targetCust.outstanding_balance;
     const testInvNum = `QA-${caseType.toUpperCase()}-${Math.floor(Math.random() * 900 + 100)}`;
@@ -1238,10 +1197,6 @@ class InventoBillApp {
 
   /* ----------------------------------------------------
    * Authentication & OTP Password Reset Workflow
-   * Strictly adheres to critical auth response rules:
-   * - POST /register does NOT return a token.
-   * - Automatic login calls POST /login to extract Bearer token.
-   * - OTP workflow sends app_id and email to /request-otp and /reset-password.
    * ---------------------------------------------------- */
   openAuthModal() {
     document.getElementById('authModal').classList.remove('hidden');
@@ -1342,7 +1297,6 @@ class InventoBillApp {
 
     try {
       this.showAuthMessage('Creating account...');
-      // Step 1: POST /register (Note: never expect a token from /register)
       const regRes = await fetch(`${this.apiBaseUrl}/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1361,7 +1315,6 @@ class InventoBillApp {
 
       this.showAuthMessage('Account created! Authenticating session...', true);
 
-      // Step 2: Automatic login via POST /login to obtain token
       const loginRes = await fetch(`${this.apiBaseUrl}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
