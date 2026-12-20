@@ -1,0 +1,88 @@
+{
+  "steps": [
+    {
+      "step": 1,
+      "title": "Define Application Architecture and State Management",
+      "description": "Structure single-page application router, session token store, active tab controllers, and notification systems.",
+      "files": ["script.js", "index.html"],
+      "status": "pending"
+    },
+    {
+      "step": 2,
+      "title": "Implement Cloud Backend API Schema and Client",
+      "description": "Configure generic REST API endpoints for authentication, password recovery with OTP, and multi-collection data operations.",
+      "files": ["api_schema.json", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 3,
+      "title": "Build Secure Authentication & Forgot Password Interface",
+      "description": "Construct user registration, login with session persistence, automatic token acquisition, and 2-step OTP password reset UI.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 4,
+      "title": "Construct Dashboard Analytics and Metric Summaries",
+      "description": "Implement aggregated KPI cards for total sales, purchases, product counts, stock alerts, receivables, and payables.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 5,
+      "title": "Develop Product Catalog and Inventory Controller",
+      "description": "Create product modal with SKU, category, purchase/selling price, stock levels, minimum threshold alerts, and instant filtering.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 6,
+      "title": "Build Customer Management and Ledger Tracker",
+      "description": "Implement customer registry with contact details, aggregated purchases, payment histories, and outstanding balance tracking.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 7,
+      "title": "Implement Supplier Management and Purchase Ledgers",
+      "description": "Develop supplier records with purchase volume calculations, paid sums, and pending balance summaries.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 8,
+      "title": "Develop Interactive POS & Sales Billing Engine",
+      "description": "Build multi-item sales invoice creator, dynamic item row additions, live subtotal/tax/discount calculations, and stock deductions.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 9,
+      "title": "Build Supplier Purchase Entry and Inventory Replenishment",
+      "description": "Create purchase order recorder with multi-product additions, paid/credit balances, and automated stock increments.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 10,
+      "title": "Create Printable Thermal/A4 Invoice Generator",
+      "description": "Engineer formatted invoice view with print-specific CSS stylesheets, customer information, line items, and tax summaries.",
+      "files": ["index.html", "style.css", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 11,
+      "title": "Develop Comprehensive Reports and Financial Analytics",
+      "description": "Implement daily/monthly sales reports, procurement breakdowns, estimated gross profit analyses, and stock valuation summaries.",
+      "files": ["index.html", "script.js"],
+      "status": "pending"
+    },
+    {
+      "step": 12,
+      "title": "Building inventobill",
+      "description": "Perform end-to-end integration verification, error handling, responsive UI polish, and cross-account isolation validation.",
+      "files": ["index.html", "style.css", "script.js", "app-meta.json", "api_schema.json"],
+      "status": "pending"
+    }
+  ]
+}
