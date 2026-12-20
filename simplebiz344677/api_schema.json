@@ -1,0 +1,82 @@
+{
+  "backend": true,
+  "api_base_url": "https://trumpledroid-api.cloudbeta28624.workers.dev",
+  "roles": {
+    "user": ["own"]
+  },
+  "collections": {
+    "products": {
+      "fields": {
+        "name": "string",
+        "sku": "string",
+        "category": "string",
+        "purchase_price": "number",
+        "selling_price": "number",
+        "stock": "integer",
+        "description": "string",
+        "image_id": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    },
+    "customers": {
+      "fields": {
+        "name": "string",
+        "phone": "string",
+        "email": "string",
+        "address": "string",
+        "outstanding_balance": "number"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    },
+    "sales": {
+      "fields": {
+        "customer_id": "string",
+        "customer_name": "string",
+        "items_json": "string",
+        "total_amount": "number",
+        "paid_amount": "number",
+        "pending_amount": "number",
+        "payment_method": "string",
+        "date": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    },
+    "expenses": {
+      "fields": {
+        "title": "string",
+        "category": "string",
+        "amount": "number",
+        "date": "string",
+        "notes": "string",
+        "receipt_image_id": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    },
+    "gallery": {
+      "fields": {
+        "title": "string",
+        "description": "string",
+        "image_id": "string",
+        "date": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    }
+  },
+  "logic": {
+    "sale_pending_calculation": {
+      "type": "calculation",
+      "inputs": ["total_amount", "paid_amount"],
+      "formula": "total_amount - paid_amount"
+    },
+    "product_profit_margin": {
+      "type": "calculation",
+      "inputs": ["selling_price", "purchase_price"],
+      "formula": "selling_price - purchase_price"
+    },
+    "net_business_balance": {
+      "type": "calculation",
+      "inputs": ["total_sales", "total_expenses"],
+      "formula": "total_sales - total_expenses"
+    }
+  }
+}
