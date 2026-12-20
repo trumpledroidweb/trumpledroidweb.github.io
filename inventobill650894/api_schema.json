@@ -1,0 +1,84 @@
+{
+  "backend": true,
+  "api_base_url": "https://trumpledroid-api.cloudbeta28624.workers.dev",
+  "roles": {
+    "user": ["own"]
+  },
+  "collections": {
+    "products": {
+      "fields": {
+        "name": "string",
+        "sku": "string",
+        "category": "string",
+        "purchase_price": "number",
+        "selling_price": "number",
+        "stock": "number",
+        "min_stock": "number"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    },
+    "customers": {
+      "fields": {
+        "name": "string",
+        "phone": "string",
+        "email": "string",
+        "address": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    },
+    "suppliers": {
+      "fields": {
+        "name": "string",
+        "phone": "string",
+        "email": "string",
+        "address": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    },
+    "sales": {
+      "fields": {
+        "invoice_no": "string",
+        "customer_id": "string",
+        "customer_name": "string",
+        "date": "string",
+        "subtotal": "number",
+        "discount": "number",
+        "grand_total": "number",
+        "paid_amount": "number",
+        "balance_amount": "number",
+        "payment_mode": "string",
+        "items_json": "string",
+        "notes": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    },
+    "purchases": {
+      "fields": {
+        "purchase_no": "string",
+        "supplier_id": "string",
+        "supplier_name": "string",
+        "date": "string",
+        "subtotal": "number",
+        "grand_total": "number",
+        "paid_amount": "number",
+        "balance_amount": "number",
+        "payment_mode": "string",
+        "items_json": "string",
+        "notes": "string"
+      },
+      "operations": ["create", "read", "update", "delete"]
+    }
+  },
+  "logic": {
+    "invoice_balance": {
+      "type": "calculation",
+      "inputs": ["grand_total", "paid_amount"],
+      "formula": "grand_total - paid_amount"
+    },
+    "gross_profit": {
+      "type": "calculation",
+      "inputs": ["total_sales", "total_purchases"],
+      "formula": "total_sales - total_purchases"
+    }
+  }
+}
